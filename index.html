@@ -633,6 +633,8 @@ body.focus .eggmini{cursor:default}
   .ksch{gap:calc(var(--u)*.8) calc(var(--u)*.6)!important}
   .minical{height:calc(var(--u)*24)}
 }
+#nightSet{position:absolute;right:calc(var(--u)*2.4);bottom:calc(var(--u)*2.4);border:calc(var(--u)*.15) solid #333;background:#111;color:#777;border-radius:999px;font:inherit;font-size:calc(var(--u)*2);padding:calc(var(--u)*.6) calc(var(--u)*1.4);cursor:pointer;opacity:.6}
+#night.peek #nightSet{opacity:1;color:#bbb;border-color:#555}
 </style>
 </head>
 <body>
@@ -826,7 +828,7 @@ body.focus .eggmini{cursor:default}
 
 <div id="emoPop"></div>
 <div id="modal"><div class="card" id="modalCard"></div></div>
-<div id="night"><div id="nightPeek"><span class="num" id="nightTime">--:--</span><small>잘 자요 🌙</small></div></div>
+<div id="night"><div id="nightPeek"><span class="num" id="nightTime">--:--</span><small>잘 자요 🌙</small></div><button id="nightSet" title="설정 (10분 동안 밤 화면 끄기)">⚙️ <span>설정</span></button></div>
 <div id="rotate"><div>📱↻<br>태블릿을 가로로<br>돌려 주세요</div></div>
 <div class="status" id="status"></div>
 
@@ -1430,7 +1432,8 @@ async function loadWeather(){
 
 /* ---------- 밤 화면 · 저녁 색 · 등원 집중 모드 ---------- */
 let isNight=null;
-function inNight(){const m=nowMin(),s=toMin(S.ns),e=toMin(S.ne);return s>e?(m>=s||m<e):(m>=s&&m<e)}
+let nightOff=0;
+function inNight(){if(Date.now()<nightOff)return false;const m=nowMin(),s=toMin(S.ns),e=toMin(S.ne);return s>e?(m>=s||m<e):(m>=s&&m<e)}
 function inFocus(){const n=new Date(),wd=n.getDay()>=1&&n.getDay()<=5,m=nowMin();return S.focus==='on'&&wd&&m>=toMin(S.ms)&&m<=toMin(S.depart)&&Date.now()>S.unlockUntil}
 function checkNight(){
   document.body.classList.toggle('evening',nowMin()>=1080||nowMin()<toMin(S.ne));
@@ -1439,6 +1442,7 @@ function checkNight(){
   if(n){if(S.lock==='release')releaseWake()}else{requestWake();loadWeather()}
 }
 let peekT;
+$('nightSet').addEventListener('click',e=>{e.stopPropagation();nightOff=Date.now()+10*60000;checkNight();show('setv')});
 $('night').addEventListener('click',()=>{$('night').classList.add('peek');clearTimeout(peekT);peekT=setTimeout(()=>$('night').classList.remove('peek'),30000)});
 // 어른용: 시계를 3초 꾹 누르면 10분 동안 집중 모드 해제
 let holdT=null,holdS=0;
@@ -1586,7 +1590,7 @@ $('saveSet').onclick=()=>{
   S.goal=Math.max(1,+v('sGoal')||5);S.evo=Math.max(1,+v('sHatch')||10);S.level=Math.max(1,+v('sLevel')||5);
   S.hol=v('sHol');S.home=v('sHome');S.news=v('sNews');S.midM=v('sMidM');S.midE=v('sMidE');S.midMName=v('sMidMName').trim();S.midEName=v('sMidEName').trim();S.adultSched=S.adultSched||{};document.querySelectorAll('[data-se^="a:"]').forEach(el=>S.adultSched[el.dataset.se.slice(2)]=readSchedEd(el));
   S.adults=v('sAdults').split(',').map(s=>s.trim()).filter(Boolean);
-  save();isNight=null;$('homeLabel').textContent=S.home;show('dash');
+  save();isNight=null;nightOff=0;$('homeLabel').textContent=S.home;show('dash');checkNight();
 };
 $('clrToday').onclick=()=>{S.day.done={};S.day.todo=[];S.day.shown={};S.day.clean={};peekAll={};save();$('clrToday').textContent='풀었어요 ✓'};
 $('clrAll').addEventListener('click',e=>{const b=e.currentTarget;if(b.dataset.sure){S.stickers=[];save();b.textContent='지웠어요 ✓';delete b.dataset.sure}else{b.dataset.sure=1;b.textContent='정말 지울까요? 한 번 더 누르세요'}});
