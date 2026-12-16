@@ -641,6 +641,32 @@ body.focus .eggmini{cursor:default}
 .pdots{display:flex;gap:calc(var(--u)*1.2);justify-content:center;margin:calc(var(--u)*1.4) 0}.pdots i{width:calc(var(--u)*1.6);height:calc(var(--u)*1.6);border-radius:50%;border:calc(var(--u)*.2) solid var(--ink)}.pdots i.on{background:var(--ink)}
 .pdots.bad{animation:pshake .4s}.pdots.bad i{border-color:var(--red)}@keyframes pshake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 .pkeys{display:grid;grid-template-columns:repeat(3,calc(var(--u)*6.4));gap:calc(var(--u)*.8)}.pkeys button{height:calc(var(--u)*5.2);border:none;border-radius:calc(var(--u)*.8);background:#EEF3FA;font-family:Nunito,Jua,sans-serif;font-weight:900;font-size:calc(var(--u)*2.4)}.pkeys button.pc{font-family:Jua;font-weight:normal;font-size:calc(var(--u)*1.5);color:var(--soft)}
+
+/* ===== 휴대폰 (폭 600px 이하): 한 줄씩 아래로 스크롤 ===== */
+@media (orientation:portrait) and (max-width:600px){
+  :root{--u:2.55vw}
+  #fam{--u:2.4vw;--U:2.55vw}
+  .view,#fam{overflow-y:auto!important;display:none}
+  .view.on,#fam.on{display:block!important}
+  .view>*,#fam>*{margin-bottom:calc(var(--u)*1.6)}
+  .head{grid-template-columns:1fr!important;grid-template-rows:none!important;grid-auto-rows:calc(var(--u)*8)}
+  .rwrap{height:calc(var(--u)*12)}
+  .main{display:grid!important;grid-template-columns:1fr!important;grid-template-rows:none!important;grid-auto-rows:auto;padding-top:calc(var(--u)*3)}
+  .main>.kid{min-height:calc(var(--u)*62);margin-top:calc(var(--u)*2)}
+  .main>.minical{grid-column:auto;height:calc(var(--u)*46);display:flex!important;flex-direction:column}
+  #fam .fam{display:flex!important;flex-direction:column;gap:calc(var(--u)*1.6)}
+  #fam .fam>.col{display:flex!important;flex-direction:column;gap:calc(var(--u)*1.6)}
+  #fam .box{min-height:calc(var(--u)*40);flex:none!important;overflow:visible}
+  #fam .fam>.col:first-child>.box:first-child{min-height:calc(var(--u)*70)}
+  .clean,.vwrap{display:flex!important;flex-direction:column}
+  .clean>.box,.vwrap>.box{min-height:calc(var(--u)*60)}
+  .sbox{font-size:15px}.sbox label{font-size:14px}
+  .view,#fam{padding-bottom:calc(var(--u)*12)!important}
+  .main>.minical .mg{width:100%;font-size:calc(var(--u)*1.8);gap:calc(var(--u)*.4)}
+  .main>.minical .evs2{font-size:calc(var(--u)*1.6)}
+  .main{padding-top:0!important}
+  .main>.kid{margin-top:calc(var(--u)*5)}
+}
 </style>
 </head>
 <body>
@@ -829,6 +855,12 @@ body.focus .eggmini{cursor:default}
       <div class="row"><button class="sbtn" id="expBtn">설정 코드 만들기 (복사)</button><button class="sbtn" id="impBtn">붙여 넣은 코드 적용</button></div>
       <textarea id="xCode" placeholder="여기에 설정 코드를 붙여 넣으세요" style="min-height:calc(var(--u)*6);font-size:12px;word-break:break-all"></textarea>
       <p class="hint" id="xMsg"></p>
+      <h3 style="margin-top:calc(var(--u)*1.4)">📡 가족 동기화 (구글 시트)</h3>
+      <p class="hint">부모 폰과 태블릿이 같은 구글 시트를 쓰면, 한쪽에서 바꾼 내용이 30초 안에 다른 쪽에도 나와요.</p>
+      <label>시트 웹 앱 주소</label><input id="sSyncUrl" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off">
+      <label>비밀 키</label><input id="sSyncKey" autocomplete="off">
+      <div class="row"><button class="sbtn" id="syncTest">연결 확인</button></div>
+      <p class="hint" id="syncStat"></p>
       <button class="sbtn pri" id="saveSet">저장하고 대시보드로</button>
     </div>
   </div>
@@ -891,7 +923,8 @@ if(!S.kidTodoSeed){if(!S.todos.some(t=>S.kids.some(k=>k.name===t.who))){const k0
   if(k0)S.todos.push({id:'k1',who:k0.name,text:'받아쓰기 연습'},{id:'k2',who:k0.name,text:'태권도 가방'});
   if(k1)S.todos.push({id:'k3',who:k1.name,text:'블록 정리'})}
   S.kidTodoSeed=true;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const localSave=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{localSave();window.__syncSoon&&window.__syncSoon()};
 
 /* ---------- 날짜 ---------- */
 const DOW=['일','월','화','수','목','금','토'];
@@ -1472,6 +1505,39 @@ function releaseWake(){if(wake){wake.release().catch(()=>{});wake=null}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){requestWake();minuteTick();loadWeather()}});
 document.addEventListener('pointerdown',()=>requestWake(),{passive:true});
 
+/* ---------- 구글 시트 동기화 (폰에서 바꾸면 태블릿에 반영) ---------- */
+const SYNC_LOCAL=['wcache','acache','unlockUntil','cleanEnd','sync','rev'];
+const BKEY=KEY+'.base';
+let syncBase=null;try{syncBase=JSON.parse(localStorage.getItem(BKEY)||'null')}catch(e){}
+let syncT=null,syncBusy=false,syncLast=0,syncErr='';
+const syncOn=()=>!!(S.sync&&S.sync.url&&S.sync.key);
+const J=v=>JSON.stringify(v===undefined?null:v);
+function pendingDiff(){const d={};Object.keys(S).forEach(k=>{if(SYNC_LOCAL.includes(k))return;if(!syncBase||J(S[k])!==J(syncBase[k]))d[k]=S[k]});return d}
+function setBase(d){syncBase=d;try{d?localStorage.setItem(BKEY,JSON.stringify(d)):localStorage.removeItem(BKEY)}catch(e){}}
+function syncRender(){try{if(cur==='setv')return;renderAll();if(cur==='fam')renderFam();if(cur==='village')renderVillage();if(cur==='clean')renderClean()}catch(e){}}
+function applyServer(r,keep){let ch=false;Object.keys(r.data||{}).forEach(k=>{if(SYNC_LOCAL.includes(k)||(keep&&k in keep))return;if(J(S[k])!==J(r.data[k])){S[k]=r.data[k];ch=true}});
+  setBase(r.data);S.rev=r.rev;localSave();if(ch)syncRender()}
+async function syncCall(p){const u=S.sync.url.trim();let res;
+  if(p.op==='get')res=await fetch(u+(u.includes('?')?'&':'?')+'key='+encodeURIComponent(S.sync.key)+'&op=get&since='+(p.since||0),{cache:'no-store'});
+  else res=await fetch(u,{method:'POST',body:JSON.stringify(Object.assign({key:S.sync.key},p))});
+  const j=await res.json();if(!j.ok)throw new Error(j.error==='key'?'비밀 키가 시트와 달라요':'시트 오류');return j}
+async function syncPush(){const sent=pendingDiff();if(!Object.keys(sent).length)return;
+  const r=await syncCall({op:'patch',set:sent});const keep={};Object.entries(pendingDiff()).forEach(([k,v])=>{if(!(k in sent)||J(v)!==J(sent[k]))keep[k]=1});applyServer(r,keep)}
+async function syncTick(){if(!syncOn()||syncBusy||cur==='setv')return;syncBusy=true;
+  try{if(syncBase){await syncPush();const r=await syncCall({op:'get',since:S.rev||0});if(!r.same)applyServer(r,pendingDiff())}
+    else{const r=await syncCall({op:'get',since:0});
+      if(!r.data||!r.data.kids){setBase({});await syncPush()} // 빈 시트: 이 기기 내용을 처음으로 올림
+      else applyServer(r,null)} // 새 기기: 시트 내용을 받아옴
+    syncLast=Date.now();syncErr=''}catch(e){syncErr=e.message||'연결 실패'}
+  syncBusy=false;syncStatus()}
+function syncStatus(){const el=$('syncStat');if(!el)return;el.textContent=!syncOn()?'연결 안 됨 (이 기기에만 저장)':syncErr?'⚠️ '+syncErr:syncLast?`✓ 연결됨 · 마지막 동기화 ${new Date(syncLast).toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'})}`:'연결 중…'}
+window.__syncSoon=()=>{if(!syncOn())return;clearTimeout(syncT);syncT=setTimeout(syncTick,2500)};
+setInterval(syncTick,30000);setTimeout(syncTick,1500);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')setTimeout(syncTick,500)});
+$('syncTest').onclick=async()=>{const u=$('sSyncUrl').value.trim(),k=$('sSyncKey').value.trim();$('syncStat').textContent='확인 중…';
+  try{const res=await fetch(u+(u.includes('?')?'&':'?')+'key='+encodeURIComponent(k)+'&op=get&since=0',{cache:'no-store'});const j=await res.json();
+    $('syncStat').textContent=j.ok?(j.data&&j.data.kids?'✓ 연결돼요. 저장하면 시트 내용을 받아와요':'✓ 연결돼요. 저장하면 이 기기 내용을 시트에 처음 올려요'):(j.error==='key'?'⚠️ 비밀 키가 시트와 달라요':'⚠️ 시트 오류')}
+  catch(e){$('syncStat').textContent='⚠️ 연결 실패: 주소를 확인하세요'}};
 /* ---------- 설정 코드 (다른 기기로 옮기기) ---------- */
 const XSKIP=['wcache','acache','unlockUntil','cleanEnd'];
 function exportCode(){const o={};Object.keys(S).forEach(k=>{if(!XSKIP.includes(k))o[k]=S[k]});
@@ -1592,7 +1658,7 @@ function readKids(){S.kids.forEach((k,i)=>{const q=s=>document.querySelector(`[d
   k.name=q('kn').value.trim()||k.name;k.birth=q('kb').value;k.color=q('kc').value;k.hair=q('kh').value;['morning','evening'].forEach(r=>k[r]=k[r].filter(t=>t[1].trim()))})}
 function openSet(){
   kidEditor();
-  const set={sMs:S.ms,sDepart:S.depart,sBed:S.bed,sNs:S.ns,sNe:S.ne,sReset:S.reset,s24:S.c24,sLock:S.lock,sDest:S.dest,sGoal:S.goal,sHatch:S.evo,sLevel:S.level,sLimit:S.limit,sVoice:S.voice,sFocus:S.focus,sHome:S.home,sNews:S.news,sMidM:S.midM||'',sMidMName:S.midMName||'',sMidE:S.midE||'',sMidEName:S.midEName||'',sHol:S.hol||'on',sPin:S.pin||'0000'};
+  const set={sMs:S.ms,sDepart:S.depart,sBed:S.bed,sNs:S.ns,sNe:S.ne,sReset:S.reset,s24:S.c24,sLock:S.lock,sDest:S.dest,sGoal:S.goal,sHatch:S.evo,sLevel:S.level,sLimit:S.limit,sVoice:S.voice,sFocus:S.focus,sHome:S.home,sNews:S.news,sMidM:S.midM||'',sMidMName:S.midMName||'',sMidE:S.midE||'',sMidEName:S.midEName||'',sHol:S.hol||'on',sPin:S.pin||'0000',sSyncUrl:(S.sync||{}).url||'',sSyncKey:(S.sync||{}).key||''};syncStatus();
   Object.entries(set).forEach(([id,v])=>$(id).value=v);
   $('sAdults').value=S.adults.join(', ');
   $('adultEdit').innerHTML=S.adults.map((a,i)=>`<label>👩‍💼 ${esc(a)} 반복 일정 ("엄마아빠는 지금"에 표시)</label>${schedEditorHTML('a:'+a,(S.adultSched||{})[a])}`).join('');
@@ -1606,7 +1672,7 @@ $('saveSet').onclick=()=>{
   ['sMs:ms','sDepart:depart','sBed:bed','sNs:ns','sNe:ne','sReset:reset'].forEach(p=>{const[a,b]=p.split(':');if(v(a))S[b]=v(a)});
   S.c24=v('s24');S.lock=v('sLock');S.dest=v('sDest');S.limit=v('sLimit');S.voice=v('sVoice');S.focus=v('sFocus');
   S.goal=Math.max(1,+v('sGoal')||5);S.evo=Math.max(1,+v('sHatch')||10);S.level=Math.max(1,+v('sLevel')||5);
-  S.hol=v('sHol');if(/^\d{4}$/.test(v('sPin')))S.pin=v('sPin');S.home=v('sHome');S.news=v('sNews');S.midM=v('sMidM');S.midE=v('sMidE');S.midMName=v('sMidMName').trim();S.midEName=v('sMidEName').trim();S.adultSched=S.adultSched||{};document.querySelectorAll('[data-se^="a:"]').forEach(el=>S.adultSched[el.dataset.se.slice(2)]=readSchedEd(el));
+  S.hol=v('sHol');{const nu=v('sSyncUrl').trim(),nk=v('sSyncKey').trim(),o=S.sync||{};if(nu!==(o.url||'')||nk!==(o.key||'')){S.sync={url:nu,key:nk};setBase(null);S.rev=0}}if(/^\d{4}$/.test(v('sPin')))S.pin=v('sPin');S.home=v('sHome');S.news=v('sNews');S.midM=v('sMidM');S.midE=v('sMidE');S.midMName=v('sMidMName').trim();S.midEName=v('sMidEName').trim();S.adultSched=S.adultSched||{};document.querySelectorAll('[data-se^="a:"]').forEach(el=>S.adultSched[el.dataset.se.slice(2)]=readSchedEd(el));
   S.adults=v('sAdults').split(',').map(s=>s.trim()).filter(Boolean);
   save();isNight=null;nightOff=0;$('homeLabel').textContent=S.home;show('dash');checkNight();
 };
