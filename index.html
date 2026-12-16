@@ -635,6 +635,12 @@ body.focus .eggmini{cursor:default}
 }
 #nightSet{position:absolute;right:calc(var(--u)*2.4);bottom:calc(var(--u)*2.4);border:calc(var(--u)*.15) solid #333;background:#111;color:#777;border-radius:999px;font:inherit;font-size:calc(var(--u)*2);padding:calc(var(--u)*.6) calc(var(--u)*1.4);cursor:pointer;opacity:.6}
 #night.peek #nightSet{opacity:1;color:#bbb;border-color:#555}
+#pin{position:fixed;inset:0;z-index:70;background:rgba(20,32,60,.55);display:grid;place-items:center}#pin[hidden]{display:none}
+.pbox{background:#fff;border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*2) calc(var(--u)*2.6);text-align:center;box-shadow:0 calc(var(--u)*.6) 0 rgba(0,0,0,.15)}
+.pbox .pt{font-size:calc(var(--u)*2.2)}.pbox .ps{font-size:calc(var(--u)*1.3);color:var(--soft);margin-top:calc(var(--u)*.3)}
+.pdots{display:flex;gap:calc(var(--u)*1.2);justify-content:center;margin:calc(var(--u)*1.4) 0}.pdots i{width:calc(var(--u)*1.6);height:calc(var(--u)*1.6);border-radius:50%;border:calc(var(--u)*.2) solid var(--ink)}.pdots i.on{background:var(--ink)}
+.pdots.bad{animation:pshake .4s}.pdots.bad i{border-color:var(--red)}@keyframes pshake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.pkeys{display:grid;grid-template-columns:repeat(3,calc(var(--u)*6.4));gap:calc(var(--u)*.8)}.pkeys button{height:calc(var(--u)*5.2);border:none;border-radius:calc(var(--u)*.8);background:#EEF3FA;font-family:Nunito,Jua,sans-serif;font-weight:900;font-size:calc(var(--u)*2.4)}.pkeys button.pc{font-family:Jua;font-weight:normal;font-size:calc(var(--u)*1.5);color:var(--soft)}
 </style>
 </head>
 <body>
@@ -813,6 +819,8 @@ body.focus .eggmini{cursor:default}
       <div class="results" id="pqRes"></div>
       <p class="hint" id="pNow"></p>
       <h3 style="margin-top:calc(var(--u)*1.4)">🧹 기타</h3>
+      <label>🔒 설정 비밀번호 (숫자 4자리)</label><input id="sPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000">
+      <p class="hint" id="pinMsg">설정에 들어갈 때 물어봐요. 처음 비밀번호는 0000이에요.</p>
       <button class="sbtn dan" id="clrToday">오늘 체크 모두 풀기</button>
       <button class="sbtn dan" id="clrAll">스티커·친구 모두 지우기</button>
       <p class="hint">모든 내용은 이 기기에만 저장돼요.</p>
@@ -828,6 +836,7 @@ body.focus .eggmini{cursor:default}
 
 <div id="emoPop"></div>
 <div id="modal"><div class="card" id="modalCard"></div></div>
+<div id="pin" hidden><div class="pbox"><div class="pt">🔒 어른만 들어갈 수 있어요</div><div class="ps">설정 비밀번호 4자리</div><div class="pdots" id="pinDots"><i></i><i></i><i></i><i></i></div><div class="pkeys" id="pinKeys"><button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button data-k="x" class="pc">취소</button><button data-k="0">0</button><button data-k="b" class="pc">지우기</button></div></div></div>
 <div id="night"><div id="nightPeek"><span class="num" id="nightTime">--:--</span><small>잘 자요 🌙</small></div><button id="nightSet" title="설정 (10분 동안 밤 화면 끄기)">⚙️ <span>설정</span></button></div>
 <div id="rotate"><div>📱↻<br>태블릿을 가로로<br>돌려 주세요</div></div>
 <div class="status" id="status"></div>
@@ -1473,9 +1482,18 @@ function importCode(t){t=(t||'').trim().replace(/\s+/g,'');if(!t.startsWith('FAM
 $('expBtn').onclick=async()=>{const c=exportCode();$('xCode').value=c;let ok=false;try{await navigator.clipboard.writeText(c);ok=true}catch(e){}
   $('xCode').select();$('xMsg').textContent=ok?'복사했어요. 다른 기기 설정에 붙여 넣으세요.':'코드를 길게 눌러 복사하세요.'};
 $('impBtn').onclick=()=>{try{importCode($('xCode').value);$('xMsg').textContent='적용했어요. 다시 불러올게요…';setTimeout(()=>location.reload(),600)}catch(e){$('xMsg').textContent='적용하지 못했어요: '+e.message}};
+/* ---------- 설정 비밀번호 (기본 0000) ---------- */
+let pinOK=false,pinBuf='',pinCb=null;
+function pinDraw(){[...$('pinDots').children].forEach((d,i)=>d.classList.toggle('on',i<pinBuf.length))}
+function askPin(cb){pinCb=cb;pinBuf='';pinDraw();$('pinDots').classList.remove('bad');$('pin').hidden=false}
+$('pinKeys').addEventListener('click',e=>{const k=e.target.closest('[data-k]');if(!k)return;const v=k.dataset.k;$('pinDots').classList.remove('bad');
+  if(v==='x'){$('pin').hidden=true;pinBuf='';return}if(v==='b'){pinBuf=pinBuf.slice(0,-1);pinDraw();return}
+  if(pinBuf.length<4)pinBuf+=v;pinDraw();
+  if(pinBuf.length===4){if(pinBuf===(S.pin||'0000')){$('pin').hidden=true;pinBuf='';const c=pinCb;pinCb=null;c&&c()}else{$('pinDots').classList.add('bad');setTimeout(()=>{pinBuf='';pinDraw()},400)}}});
+$('pin').addEventListener('click',e=>{if(e.target.id==='pin'){$('pin').hidden=true;pinBuf=''}});
 /* ---------- 탭 · 전체화면 ---------- */
 let cur='dash';
-function show(v){cur=v;
+function show(v){if(v==='setv'&&!pinOK){askPin(()=>{pinOK=true;show('setv')});return}if(v!=='setv')pinOK=false;cur=v;
   document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id===v));
   document.querySelectorAll('.tabs [data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
   if(v==='village')renderVillage();if(v==='setv')openSet();if(v==='dash')renderAll();if(v==='fam')renderFam();if(v==='clean')renderClean()}
@@ -1574,7 +1592,7 @@ function readKids(){S.kids.forEach((k,i)=>{const q=s=>document.querySelector(`[d
   k.name=q('kn').value.trim()||k.name;k.birth=q('kb').value;k.color=q('kc').value;k.hair=q('kh').value;['morning','evening'].forEach(r=>k[r]=k[r].filter(t=>t[1].trim()))})}
 function openSet(){
   kidEditor();
-  const set={sMs:S.ms,sDepart:S.depart,sBed:S.bed,sNs:S.ns,sNe:S.ne,sReset:S.reset,s24:S.c24,sLock:S.lock,sDest:S.dest,sGoal:S.goal,sHatch:S.evo,sLevel:S.level,sLimit:S.limit,sVoice:S.voice,sFocus:S.focus,sHome:S.home,sNews:S.news,sMidM:S.midM||'',sMidMName:S.midMName||'',sMidE:S.midE||'',sMidEName:S.midEName||'',sHol:S.hol||'on'};
+  const set={sMs:S.ms,sDepart:S.depart,sBed:S.bed,sNs:S.ns,sNe:S.ne,sReset:S.reset,s24:S.c24,sLock:S.lock,sDest:S.dest,sGoal:S.goal,sHatch:S.evo,sLevel:S.level,sLimit:S.limit,sVoice:S.voice,sFocus:S.focus,sHome:S.home,sNews:S.news,sMidM:S.midM||'',sMidMName:S.midMName||'',sMidE:S.midE||'',sMidEName:S.midEName||'',sHol:S.hol||'on',sPin:S.pin||'0000'};
   Object.entries(set).forEach(([id,v])=>$(id).value=v);
   $('sAdults').value=S.adults.join(', ');
   $('adultEdit').innerHTML=S.adults.map((a,i)=>`<label>👩‍💼 ${esc(a)} 반복 일정 ("엄마아빠는 지금"에 표시)</label>${schedEditorHTML('a:'+a,(S.adultSched||{})[a])}`).join('');
@@ -1588,7 +1606,7 @@ $('saveSet').onclick=()=>{
   ['sMs:ms','sDepart:depart','sBed:bed','sNs:ns','sNe:ne','sReset:reset'].forEach(p=>{const[a,b]=p.split(':');if(v(a))S[b]=v(a)});
   S.c24=v('s24');S.lock=v('sLock');S.dest=v('sDest');S.limit=v('sLimit');S.voice=v('sVoice');S.focus=v('sFocus');
   S.goal=Math.max(1,+v('sGoal')||5);S.evo=Math.max(1,+v('sHatch')||10);S.level=Math.max(1,+v('sLevel')||5);
-  S.hol=v('sHol');S.home=v('sHome');S.news=v('sNews');S.midM=v('sMidM');S.midE=v('sMidE');S.midMName=v('sMidMName').trim();S.midEName=v('sMidEName').trim();S.adultSched=S.adultSched||{};document.querySelectorAll('[data-se^="a:"]').forEach(el=>S.adultSched[el.dataset.se.slice(2)]=readSchedEd(el));
+  S.hol=v('sHol');if(/^\d{4}$/.test(v('sPin')))S.pin=v('sPin');S.home=v('sHome');S.news=v('sNews');S.midM=v('sMidM');S.midE=v('sMidE');S.midMName=v('sMidMName').trim();S.midEName=v('sMidEName').trim();S.adultSched=S.adultSched||{};document.querySelectorAll('[data-se^="a:"]').forEach(el=>S.adultSched[el.dataset.se.slice(2)]=readSchedEd(el));
   S.adults=v('sAdults').split(',').map(s=>s.trim()).filter(Boolean);
   save();isNight=null;nightOff=0;$('homeLabel').textContent=S.home;show('dash');checkNight();
 };
