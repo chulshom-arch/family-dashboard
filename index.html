@@ -291,7 +291,7 @@ body.evening .tile.empty{border-color:rgba(120,140,180,.35)}
 .results button{display:block;width:100%;text-align:left;margin:calc(var(--u)*.4) 0;border:none;background:#F3F7FC;border-radius:12px;padding:calc(var(--u)*.5) calc(var(--u)*1);font-size:calc(var(--u)*1.8)}
 .status{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--u)*.1);z-index:5;font-size:calc(var(--u)*1.2);color:var(--soft)}
 #rotate{position:fixed;inset:0;z-index:60;display:none;place-items:center;text-align:center;background:var(--sky2);font-size:6vw;padding:6vw}
-@media (orientation:portrait){#rotate{display:grid}}
+
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .trow{display:flex;gap:6px;align-items:center;margin:4px 0}
 .trow .emo{flex:none;border:2px solid #DCE5F0;background:#fff;border-radius:12px;font-size:22px;padding:2px 6px;min-width:58px}
@@ -598,6 +598,41 @@ body.focus .eggmini{cursor:default}
 .mcal .c.td .hn{color:var(--red)}
 .e1.hol .tx,.ev1.hol .tx{color:var(--red);border-color:var(--red)!important}
 .mg .td.sun{color:#fff}
+
+/* ===== 세로 화면 (2026-12-16) : 메뉴는 아래 줄, 윗줄 2×2, 아이 카드 2열 + 달력은 아래 ===== */
+@media (orientation:portrait){
+  :root{--u:min(1.38vw,.82vh)}
+  #fam{--u:calc(min(1.38vw,.82vh)*.85);--U:min(1.38vw,.82vh)}
+  .tabs{top:auto!important;right:0!important;left:0;bottom:calc(var(--u)*.8 + env(safe-area-inset-bottom));flex-direction:row;justify-content:center;gap:calc(var(--u)*1.2)}
+  .tabs .lock{display:none}
+  .view,#fam{padding:0 calc(var(--u)*1.6) calc(var(--u)*7.4) calc(var(--u)*1.6)!important;inset:calc(env(safe-area-inset-top) + var(--u)*1.2) 0 env(safe-area-inset-bottom) 0!important}
+  #fam{padding:0 calc(var(--U)*1.6) calc(var(--U)*7.4) calc(var(--U)*1.6)!important}
+  .head{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)!important;grid-template-rows:calc(var(--u)*7.4) calc(var(--u)*7.4);height:auto!important;row-gap:calc(var(--u)*1)!important}
+  .main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:minmax(0,2.3fr) minmax(0,1fr);padding-top:calc(var(--u)*2.6)}
+  .main>.minical{grid-column:1/-1}
+  .minical{display:grid!important;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:calc(var(--u)*2)}
+  .minical>h3{grid-column:1/-1}
+  .minical .mg{align-self:start}
+  .minical .evs2{min-height:0;overflow:hidden}
+  #fam .fam{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr)!important}
+  #fam .fam>.col:nth-child(1)>.box:nth-child(1){grid-column:1;grid-row:1}
+  #fam .fam>.col:nth-child(1)>.box:nth-child(2){grid-column:2;grid-row:1}
+  #fam .fam>.col:nth-child(2)>.box:nth-child(1){grid-column:1;grid-row:2}
+  #fam .fam>.col:nth-child(2)>.box:nth-child(2){grid-column:2;grid-row:2}
+  #fam .fam>.col:nth-child(3)>.box:nth-child(1){grid-column:1;grid-row:3}
+  #fam .fam>.col:nth-child(3)>.box:nth-child(2){grid-column:2;grid-row:3}
+  .clean{grid-template-columns:1fr!important;grid-template-rows:minmax(0,1.6fr) minmax(0,1fr)}
+  .vwrap{grid-template-columns:1fr!important;grid-template-rows:minmax(0,1fr) minmax(0,1.3fr)}
+  .sgrid{grid-template-columns:1fr!important}
+  :root{--u:min(1.48vw,.82vh)}
+  .main{grid-template-rows:minmax(0,1fr) auto!important}
+  .tiles.xs,.alldone{height:calc(var(--u)*22)!important}
+  .ksch .sr .ic{display:inline!important}
+  .ksch .sr{font-size:calc(var(--u)*1.5)!important;padding:calc(var(--u)*.5) calc(var(--u)*.45)!important;gap:calc(var(--u)*.3)!important}
+  .ksch .sr b{font-size:calc(var(--u)*1.45)!important;width:calc(var(--u)*4.1)!important}
+  .ksch{gap:calc(var(--u)*.8) calc(var(--u)*.6)!important}
+  .minical{height:calc(var(--u)*24)}
+}
 </style>
 </head>
 <body>
@@ -1443,7 +1478,7 @@ function show(v){cur=v;
 document.querySelectorAll('.tabs [data-v]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
 const standalone=matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches||navigator.standalone;
 if(standalone||!document.documentElement.requestFullscreen)$('fsBtn').style.display='none';
-$('fsBtn').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else{await document.documentElement.requestFullscreen({navigationUI:'hide'});try{await screen.orientation.lock('landscape')}catch(e){}}}catch(e){}});
+$('fsBtn').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else{await document.documentElement.requestFullscreen({navigationUI:'hide'});}}catch(e){}});
 let idleT;document.addEventListener('pointerdown',()=>{clearTimeout(idleT);idleT=setTimeout(()=>{if(cur!=='setv'&&cur!=='clean')show('dash')},3*60000)},{passive:true});
 
 /* ---------- 설정 ---------- */
@@ -1573,7 +1608,7 @@ if(0)try{
     g.font=`${sz*.6}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText('🏠',sz/2,sz*.55);return c.toDataURL('image/png')};
   const i180=mk(180),i192=mk(192),i512=mk(512);$('touchIcon').href=i180;$('favIcon').href=i192;
   const base=location.href.split('#')[0];
-  $('manifestLink').href='data:application/manifest+json;charset=utf-8,'+encodeURIComponent(JSON.stringify({name:'우리 가족 대시보드',short_name:'우리집',start_url:base,scope:new URL('./',base).href,id:base,display:'fullscreen',display_override:['fullscreen','standalone'],orientation:'landscape',background_color:'#D8EEFC',theme_color:'#D8EEFC',icons:[{src:i192,sizes:'192x192',type:'image/png'},{src:i512,sizes:'512x512',type:'image/png',purpose:'any maskable'}]}));
+  $('manifestLink').href='data:application/manifest+json;charset=utf-8,'+encodeURIComponent(JSON.stringify({name:'우리 가족 대시보드',short_name:'우리집',start_url:base,scope:new URL('./',base).href,id:base,display:'fullscreen',display_override:['fullscreen','standalone'],orientation:'any',background_color:'#D8EEFC',theme_color:'#D8EEFC',icons:[{src:i192,sizes:'192x192',type:'image/png'},{src:i512,sizes:'512x512',type:'image/png',purpose:'any maskable'}]}));
 }catch(e){}
 
 /* ---------- 시작 ---------- */
