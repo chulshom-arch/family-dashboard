@@ -696,6 +696,31 @@ body.focus .eggmini{cursor:default}
 /* ===== 저녁 어두운 화면 (2026-12-17): 배경만 밤 색, 카드는 밝게 (사용자: 카드까지 어두우면 잘 안 보임) ===== */
 body.evening{--card:#EEF2FA;--tile:#FFFFFF;--pill:#F4F7FC}
 body.evening .news{background:#EEF2FA}
+/* ===== ⭐ 스티커판 탭 (2026-12-17): 두 아이 60칸씩 한 화면 ===== */
+.stkwrap{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*1.6);min-height:0}
+.stkb{overflow:hidden}
+.stkh{display:flex;align-items:center;gap:calc(var(--u)*.8);flex:none;margin-bottom:calc(var(--u)*.8)}
+.stkh .av{width:calc(var(--u)*5);height:calc(var(--u)*5);flex:none}
+.stkh .av svg{width:100%;height:100%}
+.stkh .nm{font-size:calc(var(--u)*2.6);color:#fff;border-radius:calc(var(--u)*.5);padding:0 calc(var(--u)*1)}
+.stkh .ct{font-size:calc(var(--u)*1.6);color:var(--soft);line-height:1.25}
+.stkh .ct b{color:var(--pink);font-size:calc(var(--u)*2.2)}
+.stkh .pg{margin-left:auto;display:flex;align-items:center;gap:calc(var(--u)*.4);font-size:calc(var(--u)*1.5);color:var(--soft);white-space:nowrap}
+.stkh .pg button{border:none;background:#EEF3FA;border-radius:999px;width:calc(var(--u)*3.4);height:calc(var(--u)*3.4);font-size:calc(var(--u)*1.6);color:#24344D}
+.stkh .pg button:disabled{opacity:.3}
+.stkg{flex:1;min-height:0;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));gap:calc(var(--u)*.5)}
+.stkg .s{position:relative;border-radius:50%;aspect-ratio:1;max-height:100%;margin:auto;width:100%;display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*2.6)}
+.stkg .s.e{border:calc(var(--u)*.18) dashed #CBD6E6;color:#B8C4D6;font-family:Nunito,Jua,sans-serif;font-weight:900;font-size:calc(var(--u)*1.2)}
+.stkg .s.f{box-shadow:0 calc(var(--u)*.25) 0 rgba(36,52,77,.15),inset 0 0 0 calc(var(--u)*.25) #fff;animation:stkpop .4s ease}
+.stkg .s.morning{background:#FFE9A8}.stkg .s.evening{background:#D9D2FF}.stkg .s.clean{background:#C9F0D6}.stkg .s.parent{background:#FFD0E0}
+.stkg .s.f.new:after{content:"NEW";position:absolute;top:-8%;right:-12%;background:var(--pink);color:#fff;font-size:calc(var(--u)*.8);border-radius:999px;padding:0 calc(var(--u)*.35);font-family:Nunito,sans-serif;font-weight:900}
+.stkg .s.goal{box-shadow:0 0 0 calc(var(--u)*.25) #FFC93C}
+@keyframes stkpop{from{transform:scale(.4)}}
+.stkf{flex:none;display:flex;flex-wrap:wrap;gap:calc(var(--u)*1.2);margin-top:calc(var(--u)*.8);font-size:calc(var(--u)*1.4);color:var(--soft)}
+.stkf span{white-space:nowrap}
+.stkdone{grid-column:1/-1;grid-row:1/-1}
+@media (orientation:portrait){.stkwrap{grid-template-columns:1fr!important;grid-template-rows:1fr 1fr}}
+@media (orientation:portrait) and (max-width:480px){.stkwrap{display:flex!important;flex-direction:column}.stkb{min-height:calc(var(--u)*80)}}
 </style>
 </head>
 <body>
@@ -707,6 +732,7 @@ body.evening .news{background:#EEF2FA}
   <button data-v="fam" title="우리집 (달력·할 일·여행)">📅</button>
   <button data-v="clean" title="정리 시간">🧹</button>
   <button data-v="village" title="친구 마을·스티커">🥚</button>
+  <button data-v="stk" title="스티커판">⭐</button>
   <button data-v="setv" title="설정">⚙️</button>
   <button id="bgmBtn" title="배경음악">🎵</button>
   <button id="fsBtn" title="전체 화면">⛶</button>
@@ -813,6 +839,11 @@ body.evening .news{background:#EEF2FA}
   </div>
 </section>
 
+<!-- 스티커판 -->
+<section class="view" id="stk">
+  <div class="stkwrap" id="stkWrap"></div>
+</section>
+
 <!-- 설정 -->
 <section class="view" id="setv">
   <div class="sgrid">
@@ -876,7 +907,7 @@ body.evening .news{background:#EEF2FA}
       <p class="hint" id="pNow"></p>
       <h3 style="margin-top:calc(var(--u)*1.4)">🧹 기타</h3>
       <label>🔒 설정 비밀번호 (숫자 4자리)</label><input id="sPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000">
-      <p class="hint" id="verInfo">버전 2026-12-17d · 화면이 옛날 모습이면 <button class="tadd" id="reloadBtn" type="button">🔄 새로 불러오기</button></p>
+      <p class="hint" id="verInfo">버전 2026-12-17e · 화면이 옛날 모습이면 <button class="tadd" id="reloadBtn" type="button">🔄 새로 불러오기</button></p>
       <p class="hint" id="pinMsg">설정에 들어갈 때 물어봐요. 처음 비밀번호는 0000이에요.</p>
       <button class="sbtn dan" id="clrToday">오늘 체크 모두 풀기</button>
       <button class="sbtn dan" id="clrAll">스티커·친구 모두 지우기</button>
@@ -1544,6 +1575,23 @@ document.addEventListener('pointerdown',()=>requestWake(),{passive:true});
 
 /* 구글 시트 동기화는 사용자 요청으로 뺌 (2026-12-17): 예전에 넣은 연결 정보도 지움 */
 if(S.sync||S.rev){delete S.sync;delete S.rev;localSave()}try{localStorage.removeItem(KEY+'.base')}catch(e){}
+/* ---------- ⭐ 스티커판: 아이마다 60칸, 다 차면 다음 판 ---------- */
+const STK_EMO={morning:['☀️','🌈','🌻','🐣','🍎'],evening:['🌙','⭐','🦉','🌟','🛁'],clean:['🧹','✨','🧸','🫧','🪣'],parent:['💖','👍','🎖️','🍭','🎈']};
+const stkPage={};
+function renderStk(){const html=S.kids.map(k=>{const list=stickersOf(k.id),n=list.length,last=Math.max(0,Math.ceil(n/60)-1);
+  let p=stkPage[k.id];if(p==null||p>last)p=last;stkPage[k.id]=p;
+  const pg=list.slice(p*60,p*60+60),today=dayKey();
+  const cells=Array.from({length:60},(_,i)=>{const s=pg[i],no=p*60+i+1;if(!s)return `<div class="s e${no%10===0?' goal':''}">${no}</div>`;
+    const set=STK_EMO[s.r]||STK_EMO.parent,em=set[(no-1)%set.length],dt=String(s.d||'').slice(5).replace('-','/');
+    return `<div class="s f ${STK_EMO[s.r]?s.r:'parent'}${s.d===today?' new':''}" title="${esc(dt+' '+(s.why||''))}">${em}</div>`}).join('');
+  const full=Math.floor(n/60),cnt=t=>list.filter(s=>s.r===t).length;
+  return `<div class="box stkb"><div class="stkh"><span class="av">${kidSVG(k,'happy')}</span><span class="nm" style="background:${k.color}">${esc(k.name)}</span>
+    <span class="ct">모은 스티커 <b class="num">${n}</b>장<br>${full?`🏆 다 채운 판 ${full}개`:`60장 모으면 판 완성!`}</span>
+    <span class="pg"><button data-sp="${k.id}|-1"${p<=0?' disabled':''}>‹</button>${p+1}번째 판<button data-sp="${k.id}|1"${p>=last?' disabled':''}>›</button></span></div>
+    <div class="stkg">${cells}</div>
+    <div class="stkf"><span>☀️ 아침 ${cnt('morning')}</span><span>🌙 저녁 ${cnt('evening')}</span><span>🧹 정리 ${cnt('clean')}</span><span>💖 칭찬 ${cnt('parent')}</span><span>· 이번 판 ${pg.length}/60</span></div></div>`}).join('');
+  $('stkWrap').innerHTML=html}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sp]');if(!b)return;const[id,d]=b.dataset.sp.split('|');stkPage[id]=(stkPage[id]||0)+(+d);renderStk()});
 /* ---------- 설정 코드 (다른 기기로 옮기기) ---------- */
 const XSKIP=['wcache','acache','unlockUntil','cleanEnd'];
 function exportCode(){const o={};Object.keys(S).forEach(k=>{if(!XSKIP.includes(k))o[k]=S[k]});
@@ -1568,7 +1616,7 @@ let cur='dash';
 function show(v){if(v==='setv'&&!pinOK){askPin(()=>{pinOK=true;show('setv')});return}if(v!=='setv')pinOK=false;cur=v;
   document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id===v));
   document.querySelectorAll('.tabs [data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
-  if(v==='village')renderVillage();if(v==='setv')openSet();if(v==='dash')renderAll();if(v==='fam')renderFam();if(v==='clean')renderClean()}
+  if(v==='village')renderVillage();if(v==='stk')renderStk();if(v==='setv')openSet();if(v==='dash')renderAll();if(v==='fam')renderFam();if(v==='clean')renderClean()}
 document.querySelectorAll('.tabs [data-v]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
 const standalone=matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches||navigator.standalone;
 if(standalone||!document.documentElement.requestFullscreen)$('fsBtn').style.display='none';
@@ -1715,7 +1763,7 @@ if(0)try{
 /* ---------- 시작 ---------- */
 function renderAll(){document.body.classList.toggle('evening',isDusk());if(ensureDay())peekAll={};phase();renderRoad();renderMain();renderNews();renderWeather();renderDust();renderEggMini();renderParents()}
 let lastMin=-1,lastSec=-1;
-function minuteTick(){checkNight();renderAll();if(cur==='village')renderVillage();if(cur==='fam')renderTodos()}
+function minuteTick(){checkNight();renderAll();if(cur==='village')renderVillage();if(cur==='stk')renderStk();if(cur==='fam')renderTodos()}
 function sec(){
   tickClock();const m=nowMin();if(m!==lastMin){lastMin=m;minuteTick()}
   if(cur==='clean'){renderClean();const s=Math.floor(Date.now()/12000);if(s!==lastSec){lastSec=s;$('cleanTip').textContent=TIPS[tipI++%TIPS.length]}
