@@ -693,6 +693,35 @@ body.focus .eggmini{cursor:default}
   .egg .meter,.egg .chain,.egg .lvbox,.egg .log{max-width:calc(var(--u)*58)}
   .village{min-height:calc(var(--u)*28)}
 }
+/* ===== 저녁 어두운 화면 (2026-12-17 요청: 저녁 모드부터 잘 때까지 어둡게) ===== */
+body.evening{--card:#22325A;--tile:#2B3D69;--pill:#2A3B66;--ink:#ECF2FF;--soft:#A6B6D8;--line:#3F5082}
+body.evening input,body.evening select,body.evening textarea{color:#24344D}
+body.evening .sbox,body.evening #modal .card,body.evening .pbox,body.evening #emoPop{--ink:#24344D;--soft:#7A889C;--line:#C9D9EA;--card:#FFFDF8;--tile:#fff;--pill:#fff;color:#24344D}
+body.evening .tabs button{background:#2A3B66}
+body.evening .tabs button.on{background:#4A5E94;color:#fff}
+body.evening .rswitch{background:#2A3B66}
+body.evening .rsw,body.evening .rtoggle,body.evening .btn.gray{background:#33467A;box-shadow:none}
+body.evening .late{background:#5A3355}
+body.evening .wact,body.evening .wact.snow,body.evening .wact.cold,body.evening .wact.hot,body.evening .wact.sun,body.evening .wact.cloud{background:rgba(255,255,255,.08)}
+body.evening .parents .pr,body.evening .week,body.evening .tile .ok,body.evening .slots div,body.evening .lvbox,body.evening .mcal .c,body.evening .chips button{background:#2B3D69}
+body.evening .chips button{border-color:#4A5C88}
+body.evening .eggmini .er{background:rgba(140,210,120,.14)}
+body.evening .eggmini .bar,body.evening .meter{background:#3A4B78}
+body.evening .tile.done,body.evening .alldone.day{background:#2F5A48;box-shadow:0 calc(var(--u)*.45) 0 #23463A;color:#D2F2DC}
+body.evening .news{background:#22325A}
+body.evening .news .tag{color:#24344D}
+body.evening .ktodo{background:#2A3760}
+body.evening .ksch .sr{background:#34467A}
+body.evening .ksch .sr.bus,body.evening .ktodo .ksch .sr.more{background:#46446E}
+body.evening .ksch .sr.next,body.evening .ksch .sr.fresh{background:#5A3355!important}
+body.evening .mcal .c.td{background:#5A2E3A}
+body.evening .mcal .c.sel{background:#2E4F86}
+body.evening .dd,body.evening .warn{background:#46446E}
+body.evening .cleantip{background:#2C5248}
+body.evening .calnav button{background:#2B3D69;border-color:#A6B6D8}
+body.evening .rsw button.on{background:#FFD66B;color:#24344D}
+body.evening .ktodo .kh{color:#F2D27A}
+body.evening .village{filter:brightness(.72) saturate(.9)}
 </style>
 </head>
 <body>
@@ -839,6 +868,7 @@ body.focus .eggmini{cursor:default}
         <div><label>화면 까맣게</label><input type="time" id="sNs"></div>
         <div><label>다시 켜짐</label><input type="time" id="sNe"></div>
         <div><label>체크 풀림</label><input type="time" id="sReset"></div>
+        <div><label>🌙 어두운 화면 시작</label><input type="time" id="sDusk"></div>
       </div>
       <label>등원 집중 모드 (평일 아침 준비 시간엔 대시보드만, 어른은 시계 3초 꾹 → 10분 해제)</label>
       <select id="sFocus"><option value="on">켜기</option><option value="off">끄기</option></select>
@@ -872,7 +902,7 @@ body.focus .eggmini{cursor:default}
       <p class="hint" id="pNow"></p>
       <h3 style="margin-top:calc(var(--u)*1.4)">🧹 기타</h3>
       <label>🔒 설정 비밀번호 (숫자 4자리)</label><input id="sPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000">
-      <p class="hint" id="verInfo">버전 2026-12-17b · 화면이 옛날 모습이면 <button class="tadd" id="reloadBtn" type="button">🔄 새로 불러오기</button></p>
+      <p class="hint" id="verInfo">버전 2026-12-17c · 화면이 옛날 모습이면 <button class="tadd" id="reloadBtn" type="button">🔄 새로 불러오기</button></p>
       <p class="hint" id="pinMsg">설정에 들어갈 때 물어봐요. 처음 비밀번호는 0000이에요.</p>
       <button class="sbtn dan" id="clrToday">오늘 체크 모두 풀기</button>
       <button class="sbtn dan" id="clrAll">스티커·친구 모두 지우기</button>
@@ -1508,8 +1538,10 @@ let isNight=null;
 let nightOff=0;
 function inNight(){if(Date.now()<nightOff)return false;const m=nowMin(),s=toMin(S.ns),e=toMin(S.ne);return s>e?(m>=s||m<e):(m>=s&&m<e)}
 function inFocus(){const n=new Date(),wd=n.getDay()>=1&&n.getDay()<=5,m=nowMin();return S.focus==='on'&&wd&&m>=toMin(S.ms)&&m<=toMin(S.depart)&&Date.now()>S.unlockUntil}
+/* 어두운 저녁 화면: 저녁 시작 시각(설정, 기본 17:00)부터 아침(밤 화면 끝)까지, 또는 🌙 저녁을 눌렀을 때 */
+function isDusk(){const m=nowMin();return m>=toMin(S.dusk||'17:00')||m<toMin(S.ne)||(forced&&forced.until>Date.now()&&forced.r==='evening')}
 function checkNight(){
-  document.body.classList.toggle('evening',nowMin()>=1080||nowMin()<toMin(S.ne));
+  document.body.classList.toggle('evening',isDusk());
   const f=inFocus();if(f!==document.body.classList.contains('focus')){document.body.classList.toggle('focus',f);if(f)show('dash')}
   const n=inNight();if(n===isNight)return;isNight=n;$('night').classList.toggle('on',n);
   if(n){if(S.lock==='release')releaseWake()}else{requestWake();loadWeather()}
@@ -1658,7 +1690,7 @@ function readKids(){S.kids.forEach((k,i)=>{const q=s=>document.querySelector(`[d
   k.name=q('kn').value.trim()||k.name;k.birth=q('kb').value;k.color=q('kc').value;k.hair=q('kh').value;['morning','evening'].forEach(r=>k[r]=k[r].filter(t=>t[1].trim()))})}
 function openSet(){
   kidEditor();
-  const set={sMs:S.ms,sDepart:S.depart,sBed:S.bed,sNs:S.ns,sNe:S.ne,sReset:S.reset,s24:S.c24,sLock:S.lock,sDest:S.dest,sGoal:S.goal,sHatch:S.evo,sLevel:S.level,sLimit:S.limit,sVoice:S.voice,sFocus:S.focus,sHome:S.home,sNews:S.news,sMidM:S.midM||'',sMidMName:S.midMName||'',sMidE:S.midE||'',sMidEName:S.midEName||'',sHol:S.hol||'on',sPin:S.pin||'0000'};
+  const set={sMs:S.ms,sDepart:S.depart,sBed:S.bed,sNs:S.ns,sNe:S.ne,sReset:S.reset,sDusk:S.dusk||'17:00',s24:S.c24,sLock:S.lock,sDest:S.dest,sGoal:S.goal,sHatch:S.evo,sLevel:S.level,sLimit:S.limit,sVoice:S.voice,sFocus:S.focus,sHome:S.home,sNews:S.news,sMidM:S.midM||'',sMidMName:S.midMName||'',sMidE:S.midE||'',sMidEName:S.midEName||'',sHol:S.hol||'on',sPin:S.pin||'0000'};
   Object.entries(set).forEach(([id,v])=>$(id).value=v);
   $('sAdults').value=S.adults.join(', ');
   $('adultEdit').innerHTML=S.adults.map((a,i)=>`<label>👩‍💼 ${esc(a)} 반복 일정 ("엄마아빠는 지금"에 표시)</label>${schedEditorHTML('a:'+a,(S.adultSched||{})[a])}`).join('');
@@ -1675,7 +1707,7 @@ $('saveSet').onclick=()=>{
   readKids();const v=id=>$(id).value;
   {const now=new Date();let ch=0,today=0,later=0;S.kids.forEach(k=>(k.sched||[]).forEach(x=>{if(oldSig.has(schedSig(k,x)+'|'+JSON.stringify([repOf(x),repOf(x)==='monthly'?x.md:(x.d||[]).slice().sort().join(),x.e])))return;ch++;freshSched[schedSig(k,x)]=Date.now()+10*60000;occurs(x,now)?today++:later++}));
    setTimeout(()=>{$('status').textContent='✓ 저장했어요'+(ch?` · 바뀐 일정 ${ch}개`+(today?` (오늘 ${today}개는 분홍색으로 표시)`:'')+(later?` · ${later}개는 오늘 요일이 아니라 그날 보여요`:''):'');setTimeout(()=>{if(/^✓ 저장/.test($('status').textContent))$('status').textContent=''},12000)},50)}
-  ['sMs:ms','sDepart:depart','sBed:bed','sNs:ns','sNe:ne','sReset:reset'].forEach(p=>{const[a,b]=p.split(':');if(v(a))S[b]=v(a)});
+  ['sMs:ms','sDepart:depart','sBed:bed','sNs:ns','sNe:ne','sReset:reset','sDusk:dusk'].forEach(p=>{const[a,b]=p.split(':');if(v(a))S[b]=v(a)});
   S.c24=v('s24');S.lock=v('sLock');S.dest=v('sDest');S.limit=v('sLimit');S.voice=v('sVoice');S.focus=v('sFocus');
   S.goal=Math.max(1,+v('sGoal')||5);S.evo=Math.max(1,+v('sHatch')||10);S.level=Math.max(1,+v('sLevel')||5);
   S.hol=v('sHol');if(/^\d{4}$/.test(v('sPin')))S.pin=v('sPin');S.home=v('sHome');S.news=v('sNews');S.midM=v('sMidM');S.midE=v('sMidE');S.midMName=v('sMidMName').trim();S.midEName=v('sMidEName').trim();S.adultSched=S.adultSched||{};document.querySelectorAll('[data-se^="a:"]').forEach(el=>S.adultSched[el.dataset.se.slice(2)]=readSchedEd(el));
@@ -1707,7 +1739,7 @@ if(0)try{
 }catch(e){}
 
 /* ---------- 시작 ---------- */
-function renderAll(){if(ensureDay())peekAll={};phase();renderRoad();renderMain();renderNews();renderWeather();renderDust();renderEggMini();renderParents()}
+function renderAll(){document.body.classList.toggle('evening',isDusk());if(ensureDay())peekAll={};phase();renderRoad();renderMain();renderNews();renderWeather();renderDust();renderEggMini();renderParents()}
 let lastMin=-1,lastSec=-1;
 function minuteTick(){checkNight();renderAll();if(cur==='village')renderVillage();if(cur==='fam')renderTodos()}
 function sec(){
