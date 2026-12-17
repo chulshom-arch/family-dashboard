@@ -992,7 +992,7 @@ body.evening .village{filter:none}
       <p class="hint" id="pNow"></p>
       <h3 style="margin-top:calc(var(--u)*1.4)">🧹 기타</h3>
       <label>🔒 설정 비밀번호 (숫자 4자리)</label><input id="sPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000">
-      <p class="hint" id="verInfo">버전 2026-12-17l · 화면이 옛날 모습이면 <button class="tadd" id="reloadBtn" type="button">🔄 새로 불러오기</button></p>
+      <p class="hint" id="verInfo">버전 2026-12-17m · 화면이 옛날 모습이면 <button class="tadd" id="reloadBtn" type="button">🔄 새로 불러오기</button></p>
       <p class="hint" id="pinMsg">설정에 들어갈 때 물어봐요. 처음 비밀번호는 0000이에요.</p>
       <button class="sbtn dan" id="clrToday">오늘 체크 모두 풀기</button>
       <button class="sbtn dan" id="clrAll">스티커·친구 모두 지우기</button>
@@ -1075,9 +1075,10 @@ const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const dayKey=(now=new Date())=>ymd(new Date(now.getTime()-toMin(S.reset)*60000));
 const nowMin=()=>{const n=new Date();return n.getHours()*60+n.getMinutes()};
 function ensureDay(){const k=dayKey();if(S.day.key===k)return false;S.day={key:k,done:{},todo:[],shown:{},late:false,clean:{}};save();return true}
-let forced=null;
-document.addEventListener('click',e=>{const t=e.target.closest('[data-rtab]');if(t){const want=routine()==='morning'?'evening':'morning';forced=want===routineNow()?null:{r:want,until:Date.now()+3*3600000};peekAll={};if(cur!=='dash')show('dash');renderAll();return}
-  const b=e.target.closest('[data-rs]');if(!b)return;const want=b.dataset.rs;forced=want===routineNow()?null:{r:want,until:Date.now()+3*3600000};peekAll={};renderAll()});
+let forced=(()=>{try{const f=JSON.parse(localStorage.getItem('familyDash.forced'));return f&&f.until>Date.now()?f:null}catch(e){return null}})();
+const setForced=f=>{forced=f;try{f?localStorage.setItem('familyDash.forced',JSON.stringify(f)):localStorage.removeItem('familyDash.forced')}catch(e){}};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-rtab]');if(t){const want=routine()==='morning'?'evening':'morning';setForced(want===routineNow()&&want==='morning'?null:{r:want,until:Date.now()+3*3600000});peekAll={};if(cur!=='dash')show('dash');renderAll();return}
+  const b=e.target.closest('[data-rs]');if(!b)return;const want=b.dataset.rs;setForced(want===routineNow()&&want==='morning'?null:{r:want,until:Date.now()+3*3600000});peekAll={};renderAll()});
 const routineNow=()=>{const m=nowMin();return(m>=toMin(S.reset)&&m<720)?'morning':'evening'};
 const routine=()=>forced&&forced.until>Date.now()?forced.r:routineNow();
 const josa=n=>{const c=n.charCodeAt(n.length-1);return c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28?n+'이':n};
@@ -1363,7 +1364,7 @@ document.addEventListener('click',ev=>{
   if(t){const[kid,r,j]=t.dataset.t.split('|');toggleTask(kid,r,+j);return}
   const p=ev.target.closest('[data-peek]');
   if(p){peekAll[p.dataset.peek]=true;renderMain();return}
-  if(ev.target.closest('[data-tog]')){forced={r:routine()==='morning'?'evening':'morning',until:Date.now()+10*60000};renderAll();return}
+  if(ev.target.closest('[data-tog]')){setForced({r:routine()==='morning'?'evening':'morning',until:Date.now()+10*60000});renderAll();return}
   const vk=ev.target.closest('[data-vk]');
   if(vk){vKid=vk.dataset.vk;renderVillage();return}
   const kt=ev.target.closest('[data-ktd]');
@@ -1851,17 +1852,29 @@ function tipPic(code,pop,tmin,tmax){
   if(tmax>=30)return['💧','물 마셔요','hot'];
   if(code<=1)return['☀️','해가 쨍쨍','sun'];
   return['😎','놀기 좋아요','cloud']}
+function nowPic(cc,temp,soon,h){const night=h>=18||h<6,add=temp<=0?' · 장갑':temp<=7?' · 겉옷':temp>=30?' · 물 마셔요':'',cl=temp<=7?'cold':temp>=30?'hot':'cloud';
+  if([71,73,75,77,85,86].includes(cc))return['⛄','눈 와요 · 장갑','snow'];
+  if((cc>=51&&cc<=82)||cc>=95)return['☂️','비 와요 · 우산','rain'];
+  if(soon)return['🌂','곧 비 · 우산','rain'];
+  if(cc<=1)return[night?'🌙':'☀️',(night?'맑은 밤':'맑아요')+add,night?cl:'sun'];
+  if(cc===2)return['⛅','구름 조금'+add,cl];
+  if(cc===45||cc===48)return['🌫️','안개'+add,cl];
+  return['☁️','흐려요'+add,cl]}
+function rainSoon(w){const H=w.hourly;if(!H||!H.time)return false;const t0=Date.now();
+  for(let k=0;k<3;k++){const d=new Date(t0+k*3600000),j=H.time.indexOf(`${ymd(d)}T${pad(d.getHours())}:00`);if(j<0)continue;const wc=H.weather_code[j],pp=(H.precipitation_probability||[])[j]||0;if((wc>=51&&wc<=82)||wc>=95||pp>=60)return true}return false}
 function setAct(code,pop,tmin,tmax){const el=$('wAct');if(!el)return;const[e,t,c]=tipPic(code,pop,tmin,tmax);el.hidden=false;el.className='wact '+c;el.querySelector('i').textContent=e;el.querySelector('span').textContent=t}
 function renderWeather(){
   const w=S.wcache&&S.wcache.data;if(!w||!w.daily)return;
   const now=new Date(),h=now.getHours(),D=w.daily,i=h>=18&&D.weather_code.length>1?1:0;
   const code=D.weather_code[i],tmax=Math.round(D.temperature_2m_max[i]),tmin=Math.round(D.temperature_2m_min[i]),pop=(D.precipitation_probability_max||[])[i]||0;
-  setAct(code,pop,tmin,tmax);
+  const c0=w.current||{},cc0=c0.weather_code??code,soon=i===0&&rainSoon(w);
+  if(i===0){const el=$('wAct');if(el){const[e,t,c]=nowPic(cc0,Math.round(c0.temperature_2m??tmax),soon,h);el.hidden=false;el.className='wact '+c;el.querySelector('i').textContent=e;el.querySelector('span').textContent=t}}
+  else setAct(code,pop,tmin,tmax);
   if(i===1){$('wIc').textContent=wmo(code)[0];$('wTp').textContent=`${tmin}°`;
     $('wTx').innerHTML=`내일 아침 · 낮 ${tmax}°<b>${wmo(code)[1]}</b><span class="tip">${tip(code,pop,tmin,tmax)}</span>`;}
   else{const c=w.current||{},cc=c.weather_code??code;
     $('wIc').textContent=icon(cc,h);$('wTp').textContent=`${Math.round(c.temperature_2m??tmax)}°`;
-    $('wTx').innerHTML=`<b>${wmo(cc)[1]}</b>${c.apparent_temperature!=null?'체감 '+Math.round(c.apparent_temperature)+'° · ':''}${tmax}°/${tmin}°<br><span class="tip">${tip(code,pop,tmin,tmax)}</span>`;}
+    $('wTx').innerHTML=`<b>${wmo(cc)[1]}</b>${c.apparent_temperature!=null?'체감 '+Math.round(c.apparent_temperature)+'° · ':''}${tmax}°/${tmin}°<br><span class="tip">${soon||((cc0>=51&&cc0<=82)||cc0>=95)?'☂️ 우산 챙기기':tip(cc0,0,tmin,tmax)}</span>`;}
 }
 function renderSlots(){
   const w=S.wcache&&S.wcache.data;$('wPlace').textContent='📍 '+S.place.name;
