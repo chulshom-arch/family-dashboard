@@ -721,6 +721,59 @@ body.evening .news{background:#EEF2FA}
 .stkdone{grid-column:1/-1;grid-row:1/-1}
 @media (orientation:portrait){.stkwrap{grid-template-columns:1fr!important;grid-template-rows:1fr 1fr}}
 @media (orientation:portrait) and (max-width:480px){.stkwrap{display:flex!important;flex-direction:column}.stkb{min-height:calc(var(--u)*80)}}
+/* ===== 🐾 동물 마을 (2026-12-17) ===== */
+.ppick{display:flex;gap:calc(var(--u)*.4);justify-content:center;flex:none}
+.ppick button{border:calc(var(--u)*.2) solid transparent;background:#F4F7FB;border-radius:50%;width:calc(var(--u)*4.2);height:calc(var(--u)*4.2);padding:calc(var(--u)*.2)}
+.ppick button.on{border-color:var(--pink);background:#FFF0F6}
+.ppick svg{width:100%;height:100%}
+.pbig{width:calc(var(--u)*17.5);height:calc(var(--u)*17.5);flex:none;cursor:pointer;display:flex;align-items:flex-end;justify-content:center}
+.pbig svg{width:calc(100% * var(--ps));height:calc(100% * var(--ps));animation:pbreath 2.4s ease-in-out infinite alternate;transform-origin:50% 100%;transition:width .6s,height .6s}
+.pbig.jump svg{animation:pjump .6s ease}
+.pbig.dance svg{animation:pdance .5s ease-in-out 5}
+@keyframes pbreath{to{transform:scale(1.03,.97)}}
+@keyframes pjump{30%{transform:translateY(-22%) scale(.95,1.08)}60%{transform:translateY(0) scale(1.1,.9)}100%{transform:none}}
+@keyframes pdance{25%{transform:rotate(-10deg) translateY(-6%)}75%{transform:rotate(10deg) translateY(-6%)}}
+.egg .hearts{font-size:calc(var(--u)*2.2);letter-spacing:calc(var(--u)*.3);flex:none}
+.care{display:flex;gap:calc(var(--u)*1);justify-content:center;flex:none}
+.care button{width:calc(var(--u)*5.6);height:calc(var(--u)*5.6);border-radius:50%;border:none;font-size:calc(var(--u)*3);background:#FFF3C2;box-shadow:0 calc(var(--u)*.4) 0 #F2D27A;transition:transform .1s}
+.care button:active{transform:translateY(calc(var(--u)*.3));box-shadow:none}
+.care button.done{background:#E4F3E8;box-shadow:0 calc(var(--u)*.4) 0 #C4E3CD}
+.wear{display:flex;gap:calc(var(--u)*.4);justify-content:center;flex:none}
+.wear button{width:calc(var(--u)*3.9);height:calc(var(--u)*3.9);border-radius:calc(var(--u)*.8);border:calc(var(--u)*.2) solid #DCE5F0;background:#fff;font-size:calc(var(--u)*2.3);padding:0;position:relative}
+.wear button.on{border-color:var(--pink);background:#FFF0F6}
+.wear button.lock{opacity:.45;font-size:calc(var(--u)*1.4);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.wear button.lock small{font-size:calc(var(--u)*1);font-family:Nunito,sans-serif;font-weight:900}
+.grow{width:100%;flex:none;font-size:calc(var(--u)*1.5);color:var(--pink)}
+.grow .meter{height:calc(var(--u)*1.3);margin:calc(var(--u)*.2) 0 0}
+.egg .lvbox{padding:calc(var(--u)*.4) calc(var(--u)*.8)}
+.egg .log{display:none}
+.egg{gap:calc(var(--u)*.6)!important;overflow:hidden}
+.egg h2{font-size:calc(var(--u)*2.6)!important}
+.village{background:linear-gradient(180deg,#BFE6FF 0%,#E3F4FF 34%,#A8E07E 35%,#8FD46A 100%)!important}
+.village .sun{position:absolute;right:6%;top:5%;width:calc(var(--u)*7);height:calc(var(--u)*7);border-radius:50%;background:radial-gradient(#FFF3A0,#FFD23F);box-shadow:0 0 calc(var(--u)*3) #FFE680}
+.village .cloud{position:absolute;font-size:calc(var(--u)*6);opacity:.9;animation:cloudmv 40s linear infinite alternate}
+.village .cloud.c1{left:8%;top:6%}.village .cloud.c2{left:42%;top:14%;font-size:calc(var(--u)*4.5);animation-duration:55s}
+@keyframes cloudmv{to{transform:translateX(calc(var(--u)*14))}}
+.village .hill{position:absolute;left:-10%;right:40%;top:26%;height:22%;background:#B9E890;border-radius:50% 50% 0 0}
+.village .road2{position:absolute;left:-5%;right:-5%;top:66%;height:8%;background:#F2E2C2;transform:rotate(-3deg);border-radius:40px;box-shadow:inset 0 calc(var(--u)*.3) 0 #E6D2AC}
+.ti{position:absolute;transform:translate(-50%,-80%);font-size:calc(var(--u)*6);line-height:1;cursor:grab;touch-action:none;user-select:none;filter:drop-shadow(0 calc(var(--u)*.5) 0 rgba(40,80,30,.25))}
+.ti.drag{cursor:grabbing;transform:translate(-50%,-80%) scale(1.15);z-index:200!important}
+.ti.boing{animation:boing .5s ease}
+.ti.new{animation:hatch 1.2s ease}
+.ti.ghost{opacity:.35;filter:grayscale(1);cursor:default;font-size:calc(var(--u)*5);text-align:center}
+.ti.ghost b{display:block;font-weight:normal;font-size:calc(var(--u)*1.3);color:#2F5A20;filter:none;opacity:1;background:rgba(255,255,255,.85);border-radius:999px;padding:0 calc(var(--u)*.5);white-space:nowrap}
+@keyframes boing{30%{transform:translate(-50%,-80%) scale(1.25,.8)}60%{transform:translate(-50%,-95%) scale(.9,1.15)}}
+.walker{position:absolute;left:10%;top:70%;width:calc(var(--u)*9*var(--ps));height:calc(var(--u)*9*var(--ps));transform:translate(-50%,-90%);z-index:150;pointer-events:none;animation:walk 22s ease-in-out infinite}
+.walker svg{width:100%;height:100%;animation:wbob .4s ease-in-out infinite alternate}
+@keyframes walk{0%{left:8%}45%{left:88%}50%{left:88%;transform:translate(-50%,-90%) scaleX(-1)}95%{left:8%;transform:translate(-50%,-90%) scaleX(-1)}100%{left:8%}}
+@keyframes wbob{to{transform:translateY(-6%)}}
+.village .vempty{top:40%;color:#2F5A20;background:rgba(255,255,255,.75);margin:0 18%;border-radius:calc(var(--u)*1);padding:calc(var(--u)*.8)}
+.village .vempty small{font-size:calc(var(--u)*1.5);color:var(--soft)}
+.pburst{position:fixed;z-index:90;font-size:calc(var(--u)*3);pointer-events:none;animation:pburst 1.5s ease-out forwards}
+@keyframes pburst{0%{transform:translate(0,0) scale(.4);opacity:0}15%{opacity:1}100%{transform:translate(var(--dx),-160px) scale(1.2);opacity:0}}
+.eggmini .dn svg{width:100%;height:100%}
+.eggmini .fr{font-size:calc(var(--u)*1.8)}
+body.evening .village{filter:none}
 </style>
 </head>
 <body>
@@ -731,7 +784,7 @@ body.evening .news{background:#EEF2FA}
   <button data-v="dash" class="on" title="대시보드">🏠</button>
   <button data-v="fam" title="우리집 (달력·할 일·여행)">📅</button>
   <button data-v="clean" title="정리 시간">🧹</button>
-  <button data-v="village" title="친구 마을·스티커">🥚</button>
+  <button data-v="village" title="동물 마을">🐾</button>
   <button data-v="stk" title="스티커판">⭐</button>
   <button data-v="setv" title="설정">⚙️</button>
   <button id="bgmBtn" title="배경음악">🎵</button>
@@ -886,8 +939,8 @@ body.evening .news{background:#EEF2FA}
       </div>
       <div class="row">
         <div><label>주간 목표 스티커</label><input type="number" min="1" max="20" id="sGoal"></div>
-        <div><label>진화 스티커 (장마다)</label><input type="number" min="1" max="50" id="sHatch"></div>
-        <div><label>레벨업 스티커</label><input type="number" min="1" max="50" id="sLevel"></div>
+        <div><label>동물이 자라는 스티커 (장마다)</label><input type="number" min="1" max="50" id="sHatch"></div>
+        <div><label>마을 선물 스티커 (장마다)</label><input type="number" min="1" max="50" id="sLevel"></div>
         <div><label>달력 공휴일</label><select id="sHol"><option value="on">🎌 대한민국 공휴일 표시</option><option value="off">표시 안 함</option></select></div>
       </div>
       <label>밤에 기기 화면도 끄기</label>
@@ -907,7 +960,7 @@ body.evening .news{background:#EEF2FA}
       <p class="hint" id="pNow"></p>
       <h3 style="margin-top:calc(var(--u)*1.4)">🧹 기타</h3>
       <label>🔒 설정 비밀번호 (숫자 4자리)</label><input id="sPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000">
-      <p class="hint" id="verInfo">버전 2026-12-17f · 화면이 옛날 모습이면 <button class="tadd" id="reloadBtn" type="button">🔄 새로 불러오기</button></p>
+      <p class="hint" id="verInfo">버전 2026-12-17g · 화면이 옛날 모습이면 <button class="tadd" id="reloadBtn" type="button">🔄 새로 불러오기</button></p>
       <p class="hint" id="pinMsg">설정에 들어갈 때 물어봐요. 처음 비밀번호는 0000이에요.</p>
       <button class="sbtn dan" id="clrToday">오늘 체크 모두 풀기</button>
       <button class="sbtn dan" id="clrAll">스티커·친구 모두 지우기</button>
@@ -1056,9 +1109,6 @@ function dinoSVG(fam,st,cls){
 }
 function evoOf(k){const ki=Math.max(0,S.kids.indexOf(k)),n=stickersOf(k.id).length,E=S.evo,cyc=E*3,p=Math.floor(n/cyc),m=n%cyc,st=Math.floor(m/E);
   return{n,p,st,fam:(p+ki*2)%4,left:E-m%E,prog:(m%E)/E,adults:[...Array(p)].map((_,i)=>(i+ki*2)%4)}}
-function evoMsg(k){const E=S.evo,n=stickersOf(k.id).length;if(!n||n%E)return'';const e=evoOf(k);
-  if(e.st===0){const pf=(e.p-1+S.kids.indexOf(k)*2)%4;return`🎉 ${DINO[pf].n[2]} → ${DINO[pf].n[3]}! 어른이 되어 마을로 갔어요. 새 알이 생겼어요`}
-  return`✨ 진화! ${DINO[e.fam].n[e.st-1]} → ${DINO[e.fam].n[e.st]}`}
 const FRIENDS=[['콩콩이','#8FD694','round'],['몽실이','#FFB3C7','cat'],['뽀짝이','#FFD66B','bunny'],['솜솜이','#BFD7FF','cloud'],
  ['도토리','#D9A066','leaf'],['반짝이','#C7A6FF','star'],['푸딩이','#FFE7A3','round'],['방울이','#8ED8F0','drop'],
  ['꿀떡이','#F7C59F','bear'],['별콩이','#FF9F8E','star'],['구름이','#DCE7F5','cloud'],['새싹이','#B6E388','leaf'],
@@ -1229,15 +1279,6 @@ function renderParents(){
   if(!S.adults.length)h+='<div class="pr"><span class="now">설정에서 어른 이름을 넣어 주세요</span></div>';
   el.innerHTML=h;
 }
-function renderEggMini(){
-  const el=$('eggMini');if(!el)return;
-  let h=`<div class="h">🦖 공룡 키우기<small>${S.evo}장마다 진화 ›</small></div>`;
-  S.kids.forEach(k=>{const e=evoOf(k),d=DINO[e.fam];
-    h+=`<div class="er" data-emk="${k.id}"><span class="nm" style="background:${k.color}">${esc(k.name)}</span><div class="dn">${dinoSVG(e.fam,e.st)}</div>
-      <div class="bm"><span><b>${d.n[e.st]}</b> · ${e.left}장 남음</span><div class="bar"><i style="width:${e.prog*100}%"></i></div></div>
-      ${e.p?`<div class="fr">${dinoSVG(e.adults[e.p-1],3)}<b>×${e.p}</b></div>`:''}</div>`});
-  el.innerHTML=h;
-}
 /* ---------- 대한민국 공휴일 (설·추석·부처님오신날 양력 날짜 표 + 대체공휴일 규칙) ---------- */
 const LUNAR={2026:['02-17','05-24','09-25'],2027:['02-07','05-13','09-15'],2028:['01-26','05-02','10-03'],2029:['02-13','05-20','09-22'],2030:['02-03','05-09','09-12']};
 const HOL_EXTRA={'2026-06-03':'지방선거일','2028-04-12':'국회의원선거일','2030-06-12':'지방선거일'};
@@ -1303,7 +1344,7 @@ document.addEventListener('click',ev=>{
   if(mc&&!document.body.classList.contains('focus')){const d=ev.target.closest('[data-cal]');if(d){selD=d.dataset.cal;const x=new Date(selD+'T00:00:00');calY=x.getFullYear();calM=x.getMonth()}show('fam');return}
   const ps=ev.target.closest('[data-pst]');
   if(ps){const id=ps.dataset.pst,dir=+ps.dataset.dir;
-    if(dir>0){S.stickers.push({d:dayKey(),kid:id,r:'parent',why:'부모님 칭찬 스티커'});const kk=S.kids.find(x=>x.id===id);if(kk&&evoMsg(kk)){save();renderVillage();renderAll();celebrate([kk],true,`${josa(kk.name)} 칭찬 스티커! 공룡이 진화했어요!`);return}}
+    if(dir>0){S.stickers.push({d:dayKey(),kid:id,r:'parent',why:'부모님 칭찬 스티커'});const kk=S.kids.find(x=>x.id===id);if(kk&&evoMsg(kk)){save();renderVillage();renderAll();celebrate([kk],true,`${josa(kk.name)} 칭찬 스티커!`);return}}
     else{for(let i=S.stickers.length-1;i>=0;i--)if(S.stickers[i].kid===id){S.stickers.splice(i,1);break}}
     save();renderVillage();return}
 });
@@ -1328,16 +1369,16 @@ function toggleTask(kid,r,j){
   const nt=document.querySelector(`[data-t="${kid}|${r}|${j}"]`);if(nt)nt.classList.add('pop');
 }
 function celebrate(kids,give,say,msg){
-  const k=kids[0],evs=give?kids.map(evoMsg).filter(Boolean):[],ev1=give?evoMsg(k):'',e=evoOf(k);
-  const dsv=(kk,x,y,w)=>{const q=evoOf(kk);return`<svg x="${x}" y="${y}" width="${w}" height="${w}" viewBox="0 0 36 36" shape-rendering="crispEdges" class="${give&&evoMsg(kk)?'evoflash':''}">${inner(dinoSVG(q.fam,q.st))}</svg>`};
+  const k=kids[0],evs=give?kids.map(evoMsg).filter(Boolean):[],ev1=give?evoMsg(k):'',e={left:petInfo(k).toGift,st:1};
+  const dsv=(kk,x,y,w)=>{const q=petInfo(kk);return`<svg x="${x}" y="${y}" width="${w}" height="${w}" viewBox="0 0 100 100" class="${give&&evoMsg(kk)?'evoflash':''}">${inner(petSVG(q.p.a,{wear:q.p.wear,happy:true}))}</svg>`};
   const pics=kids.length>1
     ?`<g transform="translate(0,30) scale(1.2)">${inner(kidSVG(kids[0],'happy'))}</g>${dsv(kids[0],80,90,70)}<g transform="translate(150,30) scale(1.2)">${inner(kidSVG(kids[1],'happy'))}</g>${dsv(kids[1],228,90,70)}`
     :`<g transform="translate(20,10) scale(1.8)">${inner(kidSVG(k,'happy'))}</g>${dsv(k,160,40,130)}`;
   if(evs.length&&!msg)msg=evs.join(' · ');
-  if(ev1&&say)say=say+' '+(e.st===0?'공룡이 어른이 되었어요!':'공룡이 진화했어요!');
+  if(ev1&&say)say=say+' '+(ev1.includes('자랐어요')?'동물 친구가 쑥쑥 자랐어요!':'마을에 선물이 왔어요!');
   $('modalCard').innerHTML=`<svg viewBox="0 0 300 200">${pics}<path d="M138 34l6-16 6 16 6-16 6 16" stroke="#FFC93C" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>
-    <b>${kids.map(x=>esc(x.name)).join('·')} ${evs.length&&!say.includes('끝')&&!say.includes('정리')?'공룡이 진화했어요!':'다 했어요!'}</b>
-    <small>${msg||(give?'⭐ 스티커 1장 받았어요! 진화까지 '+e.left+'장':'정말 잘했어요!')}</small>`;
+    <b>${kids.map(x=>esc(x.name)).join('·')} ${evs.length&&!say.includes('끝')&&!say.includes('정리')?(evs[0].includes('자랐어요')?'동물 친구가 자랐어요!':'마을에 선물이 왔어요!'):'다 했어요!'}</b>
+    <small>${msg||(give?'⭐ 스티커 1장 받았어요! 마을 선물까지 '+e.left+'장':'정말 잘했어요!')}</small>`;
   $('modal').classList.add('on');speak(say);
   if(give){const bits=['⭐','🎉','✨','💖','🌈','🎈'];for(let i=0;i<30;i++){const c=document.createElement('div');c.className='confetti';c.textContent=bits[i%bits.length];
     c.style.left=Math.random()*100+'vw';c.style.animationDuration=2.2+Math.random()*1.8+'s';c.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),5000)}}
@@ -1449,29 +1490,127 @@ $('cleanDone').onclick=()=>{
 };
 
 /* ---------- 친구 마을 · 레벨 ---------- */
+/* ---------- 🐾 아기 동물 돌보기 + 마을 꾸미기 (2026-12-17, 공룡알 대신) ----------
+   스티커는 쓰지 않고 '모인 개수'로 진행: S.evo장마다 동물이 자라고 새 옷, S.level장마다 마을 선물 1개 */
+const PETS={puppy:['강아지','#E8B27A','#A86B3C','멍멍!'],kitty:['고양이','#FFC07A','#F08A3C','야옹!'],bunny:['토끼','#FFFFFF','#F6C6D8','깡총깡총!'],
+  bear:['곰돌이','#C98B5A','#8A5A34','곰곰!'],chick:['병아리','#FFE066','#F5A623','삐약삐약!'],panda:['판다','#FFFFFF','#2F2F3A','빵빵!']};
+const PET_KEYS=Object.keys(PETS);
+const PSTAGE=['아기','꼬마','어린이','씩씩한','멋쟁이','대장'];
+const WEARS=[['ribbon','🎀','리본'],['scarf','🧣','목도리'],['cap','🧢','모자'],['glasses','🕶️','선글라스'],['cape','🦸','망토'],['crown','👑','왕관']];
+const TOWN=[['🏠','집'],['🌳','나무'],['🌷','꽃밭'],['🛝','미끄럼틀'],['⛲','분수'],['🌻','해바라기'],['🏡','예쁜 집'],['🚗','자동차'],['🎠','회전목마'],['🌲','소나무'],
+  ['🍦','아이스크림 가게'],['🚂','기차'],['🏰','성'],['🎡','관람차'],['🌈','무지개'],['🚀','로켓'],['⛺','텐트'],['🎪','서커스'],['🍄','버섯 집'],['🚁','헬리콥터'],
+  ['🏖️','모래놀이'],['🌋','화산'],['🗼','탑'],['🛸','비행접시'],['🦕','공룡 미끄럼틀']];
+const TSPOT=[[14,62],[30,74],[48,60],[66,72],[84,60],[22,88],[40,86],[58,88],[76,86],[92,78],[8,78],[36,52],[60,50],[82,48],[18,50],
+  [50,74],[70,58],[28,62],[88,90],[6,92],[44,94],[64,96],[80,72],[12,70],[54,82]];
+function petOf(k){S.pet=S.pet||{};let p=S.pet[k.id];if(!p){p=S.pet[k.id]={a:PET_KEYS[[0,2,3,1,4,5][Math.max(0,S.kids.indexOf(k))%6]],wear:[],pos:{},care:{},love:0}}
+  p.wear=p.wear||[];p.pos=p.pos||{};p.care=p.care||{};return p}
+function petInfo(k){const n=stickersOf(k.id).length,E=S.evo||10,T=S.level||5,st=Math.min(PSTAGE.length-1,Math.floor(n/E)),p=petOf(k);
+  return{n,st,p,name:PETS[p.a][0],full:PSTAGE[st]+' '+PETS[p.a][0],wears:Math.min(WEARS.length,Math.floor(n/E)),gifts:Math.floor(n/T),
+    toGift:T-n%T,giftProg:(n%T)/T,toGrow:E-n%E,growProg:(n%E)/E}}
+function petSVG(a,o){o=o||{};const[,c,c2]=PETS[a]||PETS.puppy,ln='#5B4636',w=o.wear||[],hp=o.happy;
+  const has=x=>w.includes(x);let s='';
+  if(has('cape'))s+=`<path d="M30 62 Q50 56 70 62 L80 96 Q50 90 20 96Z" fill="#E5533D"/>`;
+  // 귀
+  if(a==='puppy')s+=`<ellipse cx="25" cy="42" rx="9" ry="17" fill="${c2}" transform="rotate(18 25 42)"/><ellipse cx="75" cy="42" rx="9" ry="17" fill="${c2}" transform="rotate(-18 75 42)"/>`;
+  if(a==='kitty')s+=`<path d="M27 34 30 10 46 26Z M73 34 70 10 54 26Z" fill="${c}" stroke="${ln}" stroke-width="2" stroke-linejoin="round"/><path d="M31 28 32 17 40 25Z M69 28 68 17 60 25Z" fill="#FF9EB5"/>`;
+  if(a==='bunny')s+=`<ellipse cx="38" cy="14" rx="7" ry="18" fill="${c}" stroke="#E2CFD8" stroke-width="2"/><ellipse cx="62" cy="14" rx="7" ry="18" fill="${c}" stroke="#E2CFD8" stroke-width="2"/><ellipse cx="38" cy="15" rx="3.2" ry="12" fill="${c2}"/><ellipse cx="62" cy="15" rx="3.2" ry="12" fill="${c2}"/>`;
+  if(a==='bear')s+=`<circle cx="28" cy="26" r="9" fill="${c}" stroke="${ln}" stroke-width="2"/><circle cx="72" cy="26" r="9" fill="${c}" stroke="${ln}" stroke-width="2"/><circle cx="28" cy="26" r="4.5" fill="#E9B48A"/><circle cx="72" cy="26" r="4.5" fill="#E9B48A"/>`;
+  if(a==='panda')s+=`<circle cx="29" cy="26" r="9" fill="${c2}"/><circle cx="71" cy="26" r="9" fill="${c2}"/>`;
+  if(a==='chick')s+=`<path d="M50 20q-4-10 2-14q0 8 6 6q-4 4-8 8z" fill="${c2}"/>`;
+  // 몸·발·꼬리
+  s+=`<ellipse cx="50" cy="94" rx="24" ry="3.5" fill="#000" opacity=".1"/>`;
+  if(a==='puppy'||a==='kitty')s+=`<path d="M72 80 q14-4 12-18" stroke="${a==='puppy'?c2:c}" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+  s+=`<ellipse cx="50" cy="76" rx="22" ry="17" fill="${c}" stroke="${a==='bunny'||a==='panda'?'#D9D2DA':ln}" stroke-width="2"/>`;
+  s+=`<ellipse cx="50" cy="79" rx="12" ry="10" fill="#fff" opacity="${a==='bunny'||a==='panda'?0:.45}"/>`;
+  s+=`<ellipse cx="38" cy="91" rx="7" ry="4.5" fill="${a==='panda'?c2:c}" stroke="${ln}" stroke-width="1.5"/><ellipse cx="62" cy="91" rx="7" ry="4.5" fill="${a==='panda'?c2:c}" stroke="${ln}" stroke-width="1.5"/>`;
+  if(a==='chick')s+=`<path d="M26 72 q-8 4-4 12 q6-2 8-8z M74 72 q8 4 4 12 q-6-2-8-8z" fill="${c2}"/>`;
+  if(has('scarf'))s+=`<path d="M30 60 Q50 68 70 60 L70 66 Q50 74 30 66Z" fill="#E5533D"/><path d="M60 66 l4 14 l6-2 l-3-13z" fill="#C93F2C"/>`;
+  // 머리
+  s+=`<circle cx="50" cy="44" r="25" fill="${c}" stroke="${a==='bunny'||a==='panda'?'#D9D2DA':ln}" stroke-width="2"/>`;
+  if(a==='panda')s+=`<ellipse cx="39" cy="45" rx="7" ry="8.5" fill="${c2}" transform="rotate(-20 39 45)"/><ellipse cx="61" cy="45" rx="7" ry="8.5" fill="${c2}" transform="rotate(20 61 45)"/>`;
+  if(a==='bear'||a==='puppy')s+=`<ellipse cx="50" cy="54" rx="10" ry="7.5" fill="#F6DCC2"/>`;
+  // 눈
+  const eye=(x)=>hp?`<path d="M${x-5} 46 q5-6 10 0" stroke="${a==='panda'?'#fff':'#2B2B33'}" stroke-width="3" fill="none" stroke-linecap="round"/>`
+    :`<circle cx="${x}" cy="45" r="4.6" fill="${a==='panda'?'#fff':'#2B2B33'}"/><circle cx="${x}" cy="45" r="${a==='panda'?2.6:0}" fill="#2B2B33"/><circle cx="${x+1.6}" cy="43.4" r="1.6" fill="#fff"/>`;
+  s+=eye(39)+eye(61);
+  s+=`<ellipse cx="31" cy="54" rx="5" ry="3" fill="#FF9EB5" opacity=".7"/><ellipse cx="69" cy="54" rx="5" ry="3" fill="#FF9EB5" opacity=".7"/>`;
+  if(a==='chick')s+=`<path d="M44 52 L56 52 L50 59Z" fill="${c2}"/>`;
+  else s+=`<ellipse cx="50" cy="51" rx="3" ry="2.2" fill="#3A2E2A"/><path d="M44 55 q3 4 6 0 q3 4 6 0" stroke="#3A2E2A" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  if(hp)s+=`<path d="M46 57 q4 6 8 0z" fill="#FF7A8A"/>`;
+  if(a==='kitty')s+=`<path d="M18 50h12M18 56h12M70 50h12M70 56h12" stroke="${ln}" stroke-width="1.5" stroke-linecap="round" opacity=".6"/>`;
+  if(has('glasses'))s+=`<rect x="30" y="39" width="17" height="11" rx="4" fill="#26262E"/><rect x="53" y="39" width="17" height="11" rx="4" fill="#26262E"/><path d="M47 43h6" stroke="#26262E" stroke-width="2.5"/><path d="M33 41l5 0" stroke="#fff" stroke-width="1.5" opacity=".7"/>`;
+  if(has('cap'))s+=`<path d="M27 32 Q50 6 73 32Z" fill="#3D8BEA" stroke="#2A6CC0" stroke-width="2"/><path d="M60 31 q18-2 22 3 q-10 3-22 0z" fill="#2A6CC0"/><circle cx="50" cy="16" r="3" fill="#FFC93C"/>`;
+  if(has('crown'))s+=`<path d="M34 22 L36 6 L44 15 L50 3 L56 15 L64 6 L66 22Z" fill="#FFD23F" stroke="#E0A800" stroke-width="2" stroke-linejoin="round"/><circle cx="50" cy="16" r="2.5" fill="#F06A9B"/>`;
+  if(has('ribbon'))s+=`<path d="M64 24 l-10-7 v14z M64 24 l10-7 v14z" fill="#FF7FB0" stroke="#E0558E" stroke-width="1.5" stroke-linejoin="round"/><circle cx="64" cy="24" r="3.4" fill="#E0558E"/>`;
+  return `<svg viewBox="0 0 100 100" class="pet">${s}</svg>`}
+function petSound(a){try{const x=ac(),t=x.currentTime;[0,.14].forEach((d,i)=>{const o=x.createOscillator(),g=x.createGain();o.type='triangle';
+  const f={puppy:520,kitty:880,bunny:1040,bear:330,chick:1400,panda:440}[a]||600;o.frequency.setValueAtTime(f*(i?1.25:1),t+d);o.frequency.exponentialRampToValueAtTime(f*(i?1.6:1.3),t+d+.1);
+  g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(.25,t+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d+.13);o.connect(g).connect(x.destination);o.start(t+d);o.stop(t+d+.15)})}catch(e){}}
+function burst(el,chars,n){const r=el.getBoundingClientRect();for(let i=0;i<(n||8);i++){const c=document.createElement('div');c.className='pburst';c.textContent=chars[i%chars.length];
+  c.style.left=(r.left+r.width*(.25+Math.random()*.5))+'px';c.style.top=(r.top+r.height*(.2+Math.random()*.4))+'px';c.style.setProperty('--dx',(Math.random()*160-80)+'px');
+  c.style.animationDelay=(i*.05)+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),1800)}}
+const CARE=[['f','🍎','냠냠 맛있어!'],['b','🫧','뽀득뽀득 깨끗해!'],['p','⚽','와 신난다!']];
 let vKid=null;
 function renderVillage(){
-  const k=S.kids.find(x=>x.id===vKid)||S.kids[0];vKid=k.id;
-  const mine=stickersOf(k.id),n=mine.length,ev=evoOf(k),got=ev.p,rem=ev.left,lv=Math.floor(n/S.level)+1,dd=DINO[ev.fam];
+  const k=S.kids.find(x=>x.id===vKid)||S.kids[0];vKid=k.id;const I=petInfo(k),p=I.p,today=dayKey();
+  if(p.care.d!==today)p.care={d:today};
   const pick=S.kids.length>1?`<div class="chips" style="margin:0">${S.kids.map(x=>`<button data-vk="${x.id}" class="${x.id===k.id?'on':''}">${esc(x.name)}</button>`).join('')}</div>`:'';
-  const log=mine.slice(-3).reverse().map(s=>`<div><span class="d num">${+s.d.slice(5,7)}/${+s.d.slice(8)}</span><span class="p">+1</span><span>${esc(s.why)}</span></div>`).join('')||'<div><span class="d">아직 받은 스티커가 없어요</span></div>';
-  $('eggBox').innerHTML=`${pick}<div class="bigdino">${dinoSVG(ev.fam,ev.st)}</div><h2>${dd.n[ev.st]} <small>${dd.f} 공룡 · ${STAGE[ev.st]}</small></h2><p>${rem}장 더 모으면 ${dd.n[ev.st+1]}${ev.st===2?' (마을로)':''}!</p>
-    <div class="meter"><i style="width:${ev.prog*100}%"></i></div>
-    <div class="chain">${[0,1,2,3].map(i=>`<div class="${i===ev.st?'on':i<ev.st?'past':''}">${dinoSVG(ev.fam,i)}<span>${dd.n[i]}</span></div>`).join('<i>›</i>')}</div>
-    <div class="lvbox"><div class="r"><span class="lv">Lv.${lv}</span><span>⭐ ${n}장 · 다음 레벨까지 ${S.level-n%S.level}장</span></div>
-      <div class="meter lvm"><i style="width:${(n%S.level)/S.level*100}%"></i></div>
-      <div class="r"><span style="color:var(--soft)">부모님용</span><button class="btn" data-pst="${k.id}" data-dir="1">+1 스티커</button><button class="btn gray" data-pst="${k.id}" data-dir="-1">-1</button></div></div>
+  const careDone=CARE.filter(c=>p.care[c[0]]).length;
+  const wearable=WEARS.slice(0,I.wears);
+  const log=stickersOf(k.id).slice(-2).reverse().map(s=>`<div><span class="d num">${+s.d.slice(5,7)}/${+s.d.slice(8)}</span><span class="p">+1</span><span>${esc(s.why)}</span></div>`).join('')||'<div><span class="d">아직 받은 스티커가 없어요</span></div>';
+  $('eggBox').innerHTML=`${pick}
+    <div class="ppick">${PET_KEYS.map(a=>`<button data-pa="${a}" class="${a===p.a?'on':''}" title="${PETS[a][0]}">${petSVG(a)}</button>`).join('')}</div>
+    <div class="pbig" data-ptap style="--ps:${(0.62+I.st*.076).toFixed(3)}">${petSVG(p.a,{wear:p.wear,happy:careDone===3})}</div>
+    <h2>${esc(I.full)} <small>💗 ${p.love||0}</small></h2>
+    <div class="hearts">${CARE.map(c=>p.care[c[0]]?'❤️':'🤍').join('')}</div>
+    <div class="care">${CARE.map(c=>`<button data-care="${c[0]}" class="${p.care[c[0]]?'done':''}">${c[1]}</button>`).join('')}</div>
+    <div class="wear">${WEARS.map((w,i)=>i<I.wears?`<button data-wear="${w[0]}" class="${p.wear.includes(w[0])?'on':''}" title="${w[2]}">${w[1]}</button>`
+      :`<button class="lock" disabled title="${(i+1)*(S.evo||10)}장이면 생겨요">🔒<small>${(i+1)*(S.evo||10)}</small></button>`).join('')}</div>
+    <div class="grow"><span>🌱 ${I.st>=PSTAGE.length-1?'다 자랐어요! 옷은 계속 생겨요':`${I.toGrow}장 더 모으면 쑥쑥!`}</span><div class="meter"><i style="width:${I.growProg*100}%"></i></div></div>
+    <div class="lvbox"><div class="r"><span style="color:var(--soft)">부모님용 ⭐ ${I.n}장</span><button class="btn" data-pst="${k.id}" data-dir="1">+1 스티커</button><button class="btn gray" data-pst="${k.id}" data-dir="-1">-1</button></div></div>
     <div class="log">${log}</div>`;
-  $('vTitle').innerHTML=`${esc(k.name)}의 공룡 마을<small>어른 공룡 ${got}마리 · ${S.evo}장마다 진화</small>`;
-  const spots=[[20,64],[36,76],[52,62],[68,76],[84,66],[28,90],[44,88],[60,90],[76,88],[10,76],[92,84],[52,78],[14,58],[70,58],[88,52],[34,58]];
-  let h=`<div class="path"></div><div class="pond"></div>
-    <div class="deco" style="left:3%;top:6%">🌲</div><div class="deco" style="left:13%;top:12%">🏠</div><div class="deco" style="left:36%;top:4%">🎄</div>
-    <div class="deco" style="left:50%;top:12%">🏡</div><div class="deco" style="left:76%;top:5%">🌲</div><div class="deco" style="left:88%;top:14%">⛄</div>
-    <div class="deco" style="left:64%;top:18%">🎁</div><div class="deco" style="left:1%;top:86%">🌲</div>`;
-  for(let i=0;i<got;i++){const[x,y]=spots[i%spots.length];
-    const af=ev.adults[i];h+=`<div class="vf ${i===got-1?'new':''}" style="left:${x}%;top:${y-Math.floor(i/spots.length)*6}%">${dinoSVG(af,3)}<span>${DINO[af].n[3]}</span></div>`}
-  if(!got)h+=`<div class="vempty">할 일을 다 해서 스티커를 모으면<br>공룡이 ${S.evo}장마다 진화하고, 어른이 되면 마을에 살아요 🦖</div>`;
-  $('vScene').innerHTML=h;
+  $('vTitle').innerHTML=`${esc(k.name)}의 동물 마을<small>🎁 선물 ${I.gifts}개 · 다음 선물까지 ${I.toGift}장</small>`;
+  let h=`<div class="sun"></div><div class="cloud c1">☁️</div><div class="cloud c2">☁️</div><div class="hill"></div><div class="road2"></div>`;
+  for(let i=0;i<I.gifts;i++){const[e]=TOWN[i%TOWN.length],pos=p.pos[i]||TSPOT[i%TSPOT.length];
+    h+=`<div class="ti${i===I.gifts-1&&stickersOf(k.id).slice(-1)[0]?.d===today?' new':''}" data-ti="${i}" style="left:${pos[0]}%;top:${pos[1]}%;z-index:${Math.round(pos[1])}">${e}</div>`}
+  {const i=I.gifts,[e,nm]=TOWN[i%TOWN.length],pos=p.pos[i]||TSPOT[i%TSPOT.length];
+    h+=`<div class="ti ghost" style="left:${pos[0]}%;top:${pos[1]}%">${e}<b>🎁 ${I.toGift}장</b></div>`}
+  h+=`<div class="walker" style="--ps:${(0.62+I.st*.076).toFixed(3)}">${petSVG(p.a,{wear:p.wear})}</div>`;
+  if(!I.gifts)h+=`<div class="vempty">스티커 ${S.level||5}장마다 마을에 선물이 생겨요 🎁<br><small>선물은 꾹 눌러서 원하는 곳으로 옮길 수 있어요</small></div>`;
+  $('vScene').innerHTML=h;save();
+}
+/* 마을 선물 끌어서 옮기기 · 누르면 통통 */
+{let drag=null;
+ document.addEventListener('pointerdown',e=>{const t=e.target.closest('#vScene .ti:not(.ghost)');if(!t)return;e.preventDefault();
+   const r=$('vScene').getBoundingClientRect();drag={t,r,sx:e.clientX,sy:e.clientY,moved:false};t.setPointerCapture&&t.setPointerCapture(e.pointerId)});
+ document.addEventListener('pointermove',e=>{if(!drag)return;const{t,r}=drag;if(Math.abs(e.clientX-drag.sx)+Math.abs(e.clientY-drag.sy)>8)drag.moved=true;if(!drag.moved)return;
+   const x=Math.max(3,Math.min(97,(e.clientX-r.left)/r.width*100)),y=Math.max(38,Math.min(96,(e.clientY-r.top)/r.height*100));
+   t.style.left=x+'%';t.style.top=y+'%';t.style.zIndex=Math.round(y);t.classList.add('drag')});
+ const end=()=>{if(!drag)return;const{t,moved}=drag;drag=null;t.classList.remove('drag');const k=S.kids.find(x=>x.id===vKid);if(!k)return;
+   if(moved){petOf(k).pos[t.dataset.ti]=[parseFloat(t.style.left),parseFloat(t.style.top)];save()}
+   else{t.classList.remove('boing');void t.offsetWidth;t.classList.add('boing');ding()}};
+ document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end)}
+document.addEventListener('click',e=>{if(!e.target.closest('#village'))return;const k=S.kids.find(x=>x.id===vKid);if(!k)return;const p=petOf(k);
+  const pa=e.target.closest('[data-pa]');if(pa){p.a=pa.dataset.pa;save();renderVillage();renderEggMini();petSound(p.a);speak(PETS[p.a][3]);return}
+  const tap=e.target.closest('[data-ptap]');if(tap){tap.classList.remove('jump');void tap.offsetWidth;tap.classList.add('jump');petSound(p.a);burst(tap,['💗','✨','💕'],6);speak(PETS[p.a][3]);return}
+  const c=e.target.closest('[data-care]');if(c){const key=c.dataset.care,C=CARE.find(x=>x[0]===key);const first=!p.care[key];p.care[key]=1;
+    const big=document.querySelector('#eggBox .pbig');burst(big||c,[C[1],C[1],'💗'],9);petSound(p.a);speak(C[2]);
+    if(first&&CARE.every(x=>p.care[x[0]])){p.love=(p.love||0)+1;setTimeout(()=>{speak('오늘도 행복해요! 사랑해요!');const b=document.querySelector('#eggBox .pbig');if(b){b.classList.add('dance');burst(b,['💗','💖','🌈','⭐'],14)}},900)}
+    save();setTimeout(()=>{renderVillage();const b=document.querySelector('#eggBox .pbig');if(b){b.classList.add('jump')}},650);return}
+  const w=e.target.closest('[data-wear]');if(w){const x=w.dataset.wear,i=p.wear.indexOf(x);if(i<0)p.wear.push(x);else p.wear.splice(i,1);save();renderVillage();ding();return}
+});
+function evoMsg(k){const n=stickersOf(k.id).length,E=S.evo||10,T=S.level||5;if(!n)return'';const I=petInfo(k);
+  if(n%E===0){const w=WEARS[n/E-1];return `🐾 ${I.name} 친구가 쑥쑥 자랐어요!`+(w?` 새 옷이 생겼어요: ${w[1]} ${w[2]}`:'')}
+  if(n%T===0){const t=TOWN[(n/T-1)%TOWN.length];return `🎁 마을에 선물이 왔어요: ${t[0]} ${t[1]}`}
+  return''}
+function renderEggMini(){
+  const el=$('eggMini');if(!el)return;
+  let h=`<div class="h">🐾 동물 마을<small>${S.level||5}장마다 선물 ›</small></div>`;
+  S.kids.forEach(k=>{const I=petInfo(k);
+    h+=`<div class="er" data-emk="${k.id}"><span class="nm" style="background:${k.color}">${esc(k.name)}</span><div class="dn">${petSVG(I.p.a,{wear:I.p.wear})}</div>
+      <div class="bm"><span><b>${esc(I.full)}</b> · 🎁${I.toGift}장</span><div class="bar"><i style="width:${I.giftProg*100}%"></i></div></div>
+      ${I.gifts?`<div class="fr">${TOWN[(I.gifts-1)%TOWN.length][0]}<b>×${I.gifts}</b></div>`:''}</div>`});
+  el.innerHTML=h;
 }
 
 /* ---------- 날씨 · 미세먼지 (Open-Meteo, 키 없음) ---------- */
