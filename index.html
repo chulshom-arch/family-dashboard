@@ -749,25 +749,28 @@ body.evening .news{background:#EEF2FA}
 .egg .log{display:none}
 .egg{gap:calc(var(--u)*.6)!important;overflow:hidden}
 .egg h2{font-size:calc(var(--u)*2.6)!important}
-.village{background:linear-gradient(180deg,#BFE6FF 0%,#E3F4FF 34%,#A8E07E 35%,#8FD46A 100%)!important}
-.village .sun{position:absolute;right:6%;top:5%;width:calc(var(--u)*7);height:calc(var(--u)*7);border-radius:50%;background:radial-gradient(#FFF3A0,#FFD23F);box-shadow:0 0 calc(var(--u)*3) #FFE680}
-.village .cloud{position:absolute;font-size:calc(var(--u)*6);opacity:.9;animation:cloudmv 40s linear infinite alternate}
-.village .cloud.c1{left:8%;top:6%}.village .cloud.c2{left:42%;top:14%;font-size:calc(var(--u)*4.5);animation-duration:55s}
-@keyframes cloudmv{to{transform:translateX(calc(var(--u)*14))}}
-.village .hill{position:absolute;left:-10%;right:40%;top:26%;height:22%;background:#B9E890;border-radius:50% 50% 0 0}
-.village .road2{position:absolute;left:-5%;right:-5%;top:66%;height:8%;background:#F2E2C2;transform:rotate(-3deg);border-radius:40px;box-shadow:inset 0 calc(var(--u)*.3) 0 #E6D2AC}
-.ti{position:absolute;transform:translate(-50%,-80%);font-size:calc(var(--u)*6);line-height:1;cursor:grab;touch-action:none;user-select:none;filter:drop-shadow(0 calc(var(--u)*.5) 0 rgba(40,80,30,.25))}
-.ti.drag{cursor:grabbing;transform:translate(-50%,-80%) scale(1.15);z-index:200!important}
-.ti.boing{animation:boing .5s ease}
-.ti.new{animation:hatch 1.2s ease}
-.ti.ghost{opacity:.35;filter:grayscale(1);cursor:default;font-size:calc(var(--u)*5);text-align:center}
-.ti.ghost b{display:block;font-weight:normal;font-size:calc(var(--u)*1.3);color:#2F5A20;filter:none;opacity:1;background:rgba(255,255,255,.85);border-radius:999px;padding:0 calc(var(--u)*.5);white-space:nowrap}
-@keyframes boing{30%{transform:translate(-50%,-80%) scale(1.25,.8)}60%{transform:translate(-50%,-95%) scale(.9,1.15)}}
-.walker{position:absolute;left:10%;top:70%;width:calc(var(--u)*9*var(--ps));height:calc(var(--u)*9*var(--ps));transform:translate(-50%,-90%);z-index:150;pointer-events:none;animation:walk 22s ease-in-out infinite}
-.walker svg{width:100%;height:100%;animation:wbob .4s ease-in-out infinite alternate}
-@keyframes walk{0%{left:8%}45%{left:88%}50%{left:88%;transform:translate(-50%,-90%) scaleX(-1)}95%{left:8%;transform:translate(-50%,-90%) scaleX(-1)}100%{left:8%}}
-@keyframes wbob{to{transform:translateY(-6%)}}
-.village .vempty{top:40%;color:#2F5A20;background:rgba(255,255,255,.75);margin:0 18%;border-radius:calc(var(--u)*1);padding:calc(var(--u)*.8)}
+.village{background:linear-gradient(180deg,#A9DCFF 0%,#D6F0FF 60%,#EAF7FF 100%)!important}
+#townSvg{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#townSvg .tobj{cursor:grab}
+#townSvg .tobj.tdrag{cursor:grabbing;opacity:.85;filter:drop-shadow(0 6px 4px rgba(0,0,0,.25))}
+#townSvg .tin{transform-box:fill-box;transform-origin:50% 100%;transition:transform .3s}
+#townSvg .tobj.tboing .tin,#townSvg .tobj.tnew .tin{animation:tboing .6s ease}
+#townSvg .tobj.tnew .tin{animation:tpop 1.2s ease}
+@keyframes tboing{30%{scale:1.15 .85}60%{scale:.92 1.1}}
+@keyframes tpop{0%{scale:0}70%{scale:1.2}100%{scale:1}}
+#townSvg .win{fill:#BFE3FF}#townSvg .door{fill:#B07A4C}
+#townSvg .tgl{fill:#2F5A20}
+#townPet{transition:transform 1.5s ease-in-out}
+#townPet .tpw{transform-box:fill-box;transform-origin:50% 100%;animation:wbob .35s ease-in-out infinite alternate}
+@keyframes wbob{to{translate:0 -4px}}
+body.evening .village{background:linear-gradient(180deg,#1B2A55 0%,#33467A 70%,#4A5E94 100%)!important}
+body.evening #townSvg .win{fill:#FFE27A}
+body.evening #townSvg .lampg{opacity:.45}
+body.evening #townSvg .sun{fill:#FFF3C4;r:26}
+.grsel{position:absolute;right:calc(var(--u)*1);top:calc(var(--u)*1);display:flex;gap:calc(var(--u)*.4)}
+.grsel button{width:calc(var(--u)*4);height:calc(var(--u)*4);border-radius:50%;border:calc(var(--u)*.2) solid #fff;background:rgba(255,255,255,.7);font-size:calc(var(--u)*2)}
+.grsel button.on{border-color:var(--pink);background:#fff}
+.village .vempty{position:absolute;left:0;right:0;top:4%;color:#2F5A20;background:rgba(255,255,255,.75);margin:0 18%;border-radius:calc(var(--u)*1);padding:calc(var(--u)*.8)}
 .village .vempty small{font-size:calc(var(--u)*1.5);color:var(--soft)}
 .pburst{position:fixed;z-index:90;font-size:calc(var(--u)*3);pointer-events:none;animation:pburst 1.5s ease-out forwards}
 @keyframes pburst{0%{transform:translate(0,0) scale(.4);opacity:0}15%{opacity:1}100%{transform:translate(var(--dx),-160px) scale(1.2);opacity:0}}
@@ -960,7 +963,7 @@ body.evening .village{filter:none}
       <p class="hint" id="pNow"></p>
       <h3 style="margin-top:calc(var(--u)*1.4)">🧹 기타</h3>
       <label>🔒 설정 비밀번호 (숫자 4자리)</label><input id="sPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000">
-      <p class="hint" id="verInfo">버전 2026-12-17g · 화면이 옛날 모습이면 <button class="tadd" id="reloadBtn" type="button">🔄 새로 불러오기</button></p>
+      <p class="hint" id="verInfo">버전 2026-12-17h · 화면이 옛날 모습이면 <button class="tadd" id="reloadBtn" type="button">🔄 새로 불러오기</button></p>
       <p class="hint" id="pinMsg">설정에 들어갈 때 물어봐요. 처음 비밀번호는 0000이에요.</p>
       <button class="sbtn dan" id="clrToday">오늘 체크 모두 풀기</button>
       <button class="sbtn dan" id="clrAll">스티커·친구 모두 지우기</button>
@@ -1497,11 +1500,6 @@ const PETS={puppy:['강아지','#E8B27A','#A86B3C','멍멍!'],kitty:['고양이'
 const PET_KEYS=Object.keys(PETS);
 const PSTAGE=['아기','꼬마','어린이','씩씩한','멋쟁이','대장'];
 const WEARS=[['ribbon','🎀','리본'],['scarf','🧣','목도리'],['cap','🧢','모자'],['glasses','🕶️','선글라스'],['cape','🦸','망토'],['crown','👑','왕관']];
-const TOWN=[['🏠','집'],['🌳','나무'],['🌷','꽃밭'],['🛝','미끄럼틀'],['⛲','분수'],['🌻','해바라기'],['🏡','예쁜 집'],['🚗','자동차'],['🎠','회전목마'],['🌲','소나무'],
-  ['🍦','아이스크림 가게'],['🚂','기차'],['🏰','성'],['🎡','관람차'],['🌈','무지개'],['🚀','로켓'],['⛺','텐트'],['🎪','서커스'],['🍄','버섯 집'],['🚁','헬리콥터'],
-  ['🏖️','모래놀이'],['🌋','화산'],['🗼','탑'],['🛸','비행접시'],['🦕','공룡 미끄럼틀']];
-const TSPOT=[[14,62],[30,74],[48,60],[66,72],[84,60],[22,88],[40,86],[58,88],[76,86],[92,78],[8,78],[36,52],[60,50],[82,48],[18,50],
-  [50,74],[70,58],[28,62],[88,90],[6,92],[44,94],[64,96],[80,72],[12,70],[54,82]];
 function petOf(k){S.pet=S.pet||{};let p=S.pet[k.id];if(!p){p=S.pet[k.id]={a:PET_KEYS[[0,2,3,1,4,5][Math.max(0,S.kids.indexOf(k))%6]],wear:[],pos:{},care:{},love:0}}
   p.wear=p.wear||[];p.pos=p.pos||{};p.care=p.care||{};return p}
 function petInfo(k){const n=stickersOf(k.id).length,E=S.evo||10,T=S.level||5,st=Math.min(PSTAGE.length-1,Math.floor(n/E)),p=petOf(k);
@@ -1570,26 +1568,10 @@ function renderVillage(){
     <div class="lvbox"><div class="r"><span style="color:var(--soft)">부모님용 ⭐ ${I.n}장</span><button class="btn" data-pst="${k.id}" data-dir="1">+1 스티커</button><button class="btn gray" data-pst="${k.id}" data-dir="-1">-1</button></div></div>
     <div class="log">${log}</div>`;
   $('vTitle').innerHTML=`${esc(k.name)}의 동물 마을<small>🎁 선물 ${I.gifts}개 · 다음 선물까지 ${I.toGift}장</small>`;
-  let h=`<div class="sun"></div><div class="cloud c1">☁️</div><div class="cloud c2">☁️</div><div class="hill"></div><div class="road2"></div>`;
-  for(let i=0;i<I.gifts;i++){const[e]=TOWN[i%TOWN.length],pos=p.pos[i]||TSPOT[i%TSPOT.length];
-    h+=`<div class="ti${i===I.gifts-1&&stickersOf(k.id).slice(-1)[0]?.d===today?' new':''}" data-ti="${i}" style="left:${pos[0]}%;top:${pos[1]}%;z-index:${Math.round(pos[1])}">${e}</div>`}
-  {const i=I.gifts,[e,nm]=TOWN[i%TOWN.length],pos=p.pos[i]||TSPOT[i%TSPOT.length];
-    h+=`<div class="ti ghost" style="left:${pos[0]}%;top:${pos[1]}%">${e}<b>🎁 ${I.toGift}장</b></div>`}
-  h+=`<div class="walker" style="--ps:${(0.62+I.st*.076).toFixed(3)}">${petSVG(p.a,{wear:p.wear})}</div>`;
-  if(!I.gifts)h+=`<div class="vempty">스티커 ${S.level||5}장마다 마을에 선물이 생겨요 🎁<br><small>선물은 꾹 눌러서 원하는 곳으로 옮길 수 있어요</small></div>`;
-  $('vScene').innerHTML=h;save();
+  $('vScene').innerHTML=townSVG(k,I)+`<div class="grsel">${Object.entries(GROUNDS).map(([g,v])=>`<button data-gr="${g}" class="${(p.ground||'grass')===g?'on':''}">${v[0]}</button>`).join('')}</div>`
+    +(I.gifts?'':`<div class="vempty">스티커 ${S.level||5}장마다 마을에 선물이 생겨요 🎁<br><small>선물은 끌어서 옮기고, 누르면 방향이 바뀌어요</small></div>`);
+  save();townPetStart(k,I);
 }
-/* 마을 선물 끌어서 옮기기 · 누르면 통통 */
-{let drag=null;
- document.addEventListener('pointerdown',e=>{const t=e.target.closest('#vScene .ti:not(.ghost)');if(!t)return;e.preventDefault();
-   const r=$('vScene').getBoundingClientRect();drag={t,r,sx:e.clientX,sy:e.clientY,moved:false};t.setPointerCapture&&t.setPointerCapture(e.pointerId)});
- document.addEventListener('pointermove',e=>{if(!drag)return;const{t,r}=drag;if(Math.abs(e.clientX-drag.sx)+Math.abs(e.clientY-drag.sy)>8)drag.moved=true;if(!drag.moved)return;
-   const x=Math.max(3,Math.min(97,(e.clientX-r.left)/r.width*100)),y=Math.max(38,Math.min(96,(e.clientY-r.top)/r.height*100));
-   t.style.left=x+'%';t.style.top=y+'%';t.style.zIndex=Math.round(y);t.classList.add('drag')});
- const end=()=>{if(!drag)return;const{t,moved}=drag;drag=null;t.classList.remove('drag');const k=S.kids.find(x=>x.id===vKid);if(!k)return;
-   if(moved){petOf(k).pos[t.dataset.ti]=[parseFloat(t.style.left),parseFloat(t.style.top)];save()}
-   else{t.classList.remove('boing');void t.offsetWidth;t.classList.add('boing');ding()}};
- document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end)}
 document.addEventListener('click',e=>{if(!e.target.closest('#village'))return;const k=S.kids.find(x=>x.id===vKid);if(!k)return;const p=petOf(k);
   const pa=e.target.closest('[data-pa]');if(pa){p.a=pa.dataset.pa;save();renderVillage();renderEggMini();petSound(p.a);speak(PETS[p.a][3]);return}
   const tap=e.target.closest('[data-ptap]');if(tap){tap.classList.remove('jump');void tap.offsetWidth;tap.classList.add('jump');petSound(p.a);burst(tap,['💗','✨','💕'],6);speak(PETS[p.a][3]);return}
@@ -1612,6 +1594,114 @@ function renderEggMini(){
       ${I.gifts?`<div class="fr">${TOWN[(I.gifts-1)%TOWN.length][0]}<b>×${I.gifts}</b></div>`:''}</div>`});
   el.innerHTML=h;
 }
+/* ---------- 🏘️ 입체 마을 (아이소메트릭 칸, 직접 그린 건물·소품) ---------- */
+const TN=9,TW=50,TH=25; // 9×9 칸, 칸 반폭 50·반높이 25 (SVG 단위)
+const tXY=(gx,gy)=>[(gx-gy)*TW,(gx+gy+1)*TH];
+const PTS=a=>a.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+const PG=(a,f,x='')=>`<polygon points="${PTS(a)}" fill="${f}" ${x}/>`;
+const OL='stroke="#5B4636" stroke-width="1.6" stroke-linejoin="round"';
+function ibox(s,h,c,y0=0,ol=true){const a=TW*s,b=TH*s,o=ol?OL:'';y0=-y0; // c=[top,left,right]
+  return PG([[-a,y0],[0,b+y0],[0,b+y0-h],[-a,y0-h]],c[1],o)+PG([[0,b+y0],[a,y0],[a,y0-h],[0,b+y0-h]],c[2],o)+PG([[-a,y0-h],[0,b+y0-h],[a,y0-h],[0,-b+y0-h]],c[0],o)}
+function iroof(s,h,rh,cl,cr){const a=TW*s,b=TH*s;return PG([[-a,-h],[0,b-h],[0,-h-rh]],cl,OL)+PG([[0,b-h],[a,-h],[0,-h-rh]],cr,OL)+PG([[-a,-h],[0,-h-rh],[0,-b-h]],cl,OL)}
+const lf=(s,u,v)=>[-TW*s+TW*s*u,TH*s*u-v],rf=(s,u,v)=>[TW*s*u,TH*s-TH*s*u-v];
+const winL=(s,u0,u1,v0,v1,c='win')=>`<polygon class="${c}" points="${PTS([lf(s,u0,v0),lf(s,u1,v0),lf(s,u1,v1),lf(s,u0,v1)])}" ${OL}/>`;
+const winR=(s,u0,u1,v0,v1,c='win')=>`<polygon class="${c}" points="${PTS([rf(s,u0,v0),rf(s,u1,v0),rf(s,u1,v1),rf(s,u0,v1)])}" ${OL}/>`;
+const cyl=(r,h,cs,ct,y0=0)=>`<rect x="${-r}" y="${-h-y0}" width="${2*r}" height="${h}" fill="${cs}"/><ellipse cx="0" cy="${-y0}" rx="${r}" ry="${r/2}" fill="${cs}" ${OL}/><rect x="${-r+.8}" y="${-h-y0}" width="${2*r-1.6}" height="${h}" fill="${cs}"/><line x1="${-r}" y1="${-h-y0}" x2="${-r}" y2="${-y0}" stroke="#5B4636" stroke-width="1.6"/><line x1="${r}" y1="${-h-y0}" x2="${r}" y2="${-y0}" stroke="#5B4636" stroke-width="1.6"/><ellipse cx="0" cy="${-h-y0}" rx="${r}" ry="${r/2}" fill="${ct}" ${OL}/>`;
+const shadow=(s=.7)=>`<ellipse cx="0" cy="4" rx="${TW*s}" ry="${TH*s}" fill="#000" opacity=".12"/>`;
+const ball=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" ${OL}/>`;
+const TDRAW={
+ house:()=>shadow(.75)+ibox(.72,44,['#FFF4E0','#FFE9C7','#F1D3A6'])+winL(.72,.36,.62,0,26,'door')+winR(.72,.18,.44,16,32)+winR(.72,.56,.82,16,32)+iroof(.84,44,30,'#F26B5B','#D9503F')+`<g transform="translate(14,-74)">${ibox(.12,16,['#B9786A','#C98676','#A86456'])}</g>`,
+ tree:()=>shadow(.45)+`<rect x="-5" y="-30" width="10" height="30" fill="#9A6A42" ${OL}/>`+ball(-14,-44,17,'#5DBB63')+ball(14,-46,17,'#5DBB63')+ball(0,-62,20,'#6FCB6F')+`<circle cx="-6" cy="-66" r="5" fill="#fff" opacity=".35"/><circle cx="12" cy="-48" r="3" fill="#F26B5B"/><circle cx="-12" cy="-40" r="3" fill="#F26B5B"/>`,
+ flowers:()=>ibox(.6,6,['#9A6A42','#7E5434','#6C4529'])+[[-20,-8,'#FF7FB0'],[-6,-14,'#FFD23F'],[8,-8,'#FF9F43'],[20,-12,'#B98CFF'],[-12,-2,'#FF5E7E'],[4,-1,'#7FB2F0'],[16,0,'#FF7FB0']].map(([x,y,c])=>`<line x1="${x}" y1="${y}" x2="${x}" y2="${y+8}" stroke="#4CA34F" stroke-width="2"/><circle cx="${x}" cy="${y}" r="5" fill="${c}" ${OL}/><circle cx="${x}" cy="${y}" r="1.8" fill="#FFF3A0"/>`).join(''),
+ slide:()=>shadow(.6)+`<path d="M-26 6 L-26 -44 M-12 12 L-12 -38" stroke="#7A8CA8" stroke-width="3"/>`+[0,1,2,3].map(i=>`<line x1="-26" y1="${-4-i*11}" x2="-12" y2="${2-i*11}" stroke="#7A8CA8" stroke-width="2.4"/>`).join('')+PG([[-26,-44],[-12,-38],[4,-44],[-10,-50]],'#FFD23F',OL)+PG([[-10,-50],[4,-44],[34,4],[22,0]],'#3DB3F0',OL)+PG([[22,0],[34,4],[34,10],[22,6]],'#2A8CC0',OL),
+ fountain:()=>shadow(.7)+cyl(34,10,'#C9D3E0','#7EC8F2')+`<ellipse cx="0" cy="-10" rx="26" ry="12" fill="#9ED9F7"/>`+cyl(6,22,'#C9D3E0','#E4EAF2',10)+cyl(14,5,'#C9D3E0','#7EC8F2',32)+`<path d="M0 -40 q-14 -16 -22 6 M0 -40 q14 -16 22 6" stroke="#7EC8F2" stroke-width="3" fill="none"><animate attributeName="opacity" values="1;.5;1" dur="1.2s" repeatCount="indefinite"/></path><circle cx="0" cy="-44" r="4" fill="#BFE6FF"/>`,
+ bench:()=>shadow(.55)+`<g>${PG([[-30,-10],[10,10],[22,4],[-18,-16]],'#C98B5A',OL)}${PG([[-30,-10],[10,10],[10,-6],[-30,-26]],'#D9A066',OL)}<path d="M-26 -8 v10 M6 8 v10 M18 2 v10" stroke="#5B4636" stroke-width="3"/></g>`,
+ house2:()=>shadow(.82)+ibox(.78,70,['#EAF4FF','#DCEBFA','#BFD6EF'])+winL(.78,.12,.34,4,22)+winL(.78,.48,.72,0,30,'door')+winL(.78,.14,.36,40,58)+winL(.78,.56,.8,40,58)+winR(.78,.16,.42,8,26)+winR(.78,.58,.84,8,26)+winR(.78,.16,.42,40,58)+winR(.78,.58,.84,40,58)+iroof(.9,70,34,'#4A8DE0','#2F6FC4'),
+ car:()=>shadow(.5)+`<g transform="translate(0,-8)">${ibox(.42,14,['#FF6B6B','#F25555','#D93F3F'])}<g transform="translate(-3,-14)">${ibox(.26,11,['#FF8A8A','#BFE6FF','#A7D3F0'])}</g></g>`+ball(-14,2,5,'#333')+ball(8,8,5,'#333')+ball(14,-4,5,'#333'),
+ swing:()=>shadow(.65)+`<path d="M-32 6 L-20 -52 L-8 6 M8 -6 L20 -64 L32 -6 M-20 -52 L20 -64" stroke="#E5533D" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M-6 -55 v34 M8 -59 v34" stroke="#7A8CA8" stroke-width="1.6"/>`+PG([[-10,-21],[0,-17],[12,-25],[2,-29]],'#FFD23F',OL),
+ pine:()=>shadow(.4)+`<rect x="-4" y="-16" width="8" height="16" fill="#8A5A34" ${OL}/>`+PG([[-24,-14],[24,-14],[0,-44]],'#3E9E5C',OL)+PG([[-19,-34],[19,-34],[0,-62]],'#4CB572',OL)+PG([[-13,-52],[13,-52],[0,-78]],'#5DC47F',OL),
+ shop:()=>shadow(.78)+ibox(.74,46,['#FFF0F6','#FFE0EC','#F7C6DA'])+winL(.74,.14,.42,6,28)+winL(.74,.55,.8,0,28,'door')+winR(.74,.18,.82,10,30)+[0,1,2,3,4,5].map(i=>{const u0=i/6,u1=(i+1)/6,c=i%2?'#fff':'#FF7FB0';return `<polygon points="${PTS([lf(.86,u0,52),lf(.86,u1,52),lf(.86,u1,40),lf(.86,u0,40)])}" fill="${c}" ${OL}/><polygon points="${PTS([rf(.86,u0,52),rf(.86,u1,52),rf(.86,u1,40),rf(.86,u0,40)])}" fill="${c}" ${OL}/>`}).join('')+ibox(.74,4,['#FF7FB0','#FF7FB0','#E0558E'],46)+`<text x="0" y="-60" font-size="22" text-anchor="middle">🍦</text>`,
+ lamp:()=>shadow(.25)+`<rect x="-2.5" y="-62" width="5" height="62" fill="#4A5568"/><path d="M0 -62 q0-10 12-10" stroke="#4A5568" stroke-width="4" fill="none"/><circle class="lampg" cx="14" cy="-64" r="16" fill="#FFE27A" opacity="0"/><circle class="lampb" cx="14" cy="-66" r="6" fill="#FFF7D6" ${OL}/>`,
+ castle:()=>shadow(.85)+ibox(.7,56,['#E4E8EF','#D3D9E3','#B9C2D0'])+winL(.7,.38,.62,0,28,'door')+winR(.7,.3,.7,24,38)+[[-34,-2],[34,-2],[0,-18],[0,16]].map(([x,y])=>`<g transform="translate(${x},${y})">${cyl(10,74,'#D3D9E3','#E4E8EF')}${PG([[-12,-74],[12,-74],[0,-102]],'#7B6CF6',OL)}</g>`).join('')+`<path d="M0 -120 v-18" stroke="#5B4636" stroke-width="2"/><path d="M0 -138 l14 5 l-14 5z" fill="#F26B5B"/>`,
+ windmill:()=>shadow(.6)+ibox(.5,58,['#FFF4E0','#F7E3C2','#E6CBA2'])+winL(.5,.35,.65,0,22,'door')+iroof(.58,58,20,'#C98B5A','#A86B3C')+`<g transform="translate(14,-58)"><g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="6s" repeatCount="indefinite"/>${[0,90,180,270].map(r=>`<rect x="-4" y="-44" width="8" height="40" fill="#fff" ${OL} transform="rotate(${r})"/>`).join('')}</g><circle r="5" fill="#9A6A42" ${OL}/></g>`,
+ tent:()=>shadow(.65)+PG([[-36,0],[0,18],[0,-44]],'#FF9F43',OL)+PG([[0,18],[36,0],[0,-44]],'#FFC94A',OL)+PG([[-8,14],[0,18],[0,-14]],'#7A4A1E',OL)+`<path d="M0 -44 v-12" stroke="#5B4636" stroke-width="2"/><path d="M0 -56 l12 4 l-12 4z" fill="#3D8BEA"/>`,
+ well:()=>shadow(.5)+cyl(22,18,'#B8B2A7','#4E8FC9')+`<path d="M-18 -16 v-36 M18 -16 v-36" stroke="#8A5A34" stroke-width="4"/>`+PG([[-28,-48],[0,-36],[28,-48],[0,-64]],'#D9503F',OL)+`<line x1="0" y1="-44" x2="0" y2="-24" stroke="#5B4636" stroke-width="1.5"/><rect x="-5" y="-26" width="10" height="9" fill="#C98B5A" ${OL}/>`,
+ mailbox:()=>shadow(.25)+`<rect x="-2.5" y="-30" width="5" height="30" fill="#8A5A34"/>`+`<g transform="translate(0,-30)">${ibox(.22,14,['#F26B5B','#E5533D','#C93F2C'])}</g><path d="M12 -50 v-10 l8 3 l-8 3" fill="#FFD23F" stroke="#5B4636" stroke-width="1.2"/>`,
+ bush:()=>shadow(.5)+ball(-14,-10,13,'#4CB572')+ball(12,-10,13,'#4CB572')+ball(0,-20,15,'#5DC47F')+`<circle cx="-6" cy="-22" r="3" fill="#FF7FB0"/><circle cx="8" cy="-14" r="3" fill="#FFF"/><circle cx="-14" cy="-8" r="2.5" fill="#FFD23F"/>`,
+ sandbox:()=>ibox(.66,8,['#F7E1A8','#C98B5A','#A86B3C'])+`<ellipse cx="-6" cy="-10" rx="12" ry="5" fill="#EFD08A"/><g transform="translate(14,-16)">${cyl(5,9,'#3D8BEA','#2A6CC0')}</g><path d="M-18 -12 l-8 -14" stroke="#F26B5B" stroke-width="3" stroke-linecap="round"/>`,
+ balloon:()=>shadow(.3)+`<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -8;0 0" dur="3s" repeatCount="indefinite"/><path d="M-10 -62 L-7 -40 M10 -62 L7 -40" stroke="#5B4636" stroke-width="1.4"/><rect x="-9" y="-42" width="18" height="12" rx="2" fill="#C98B5A" ${OL}/><path d="M0 -118 c-28 0 -32 30 -12 56 h24 c20 -26 16 -56 -12 -56z" fill="#FF7FB0" ${OL}/><path d="M0 -118 c-10 0 -12 30 -5 56 h10 c7 -26 5 -56 -5 -56z" fill="#FFD23F"/></g>`,
+ ferris:()=>shadow(.7)+`<path d="M-24 6 L0 -54 L24 6" stroke="#7A8CA8" stroke-width="4" fill="none"/><g transform="translate(0,-54)"><g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="14s" repeatCount="indefinite"/><circle r="40" fill="none" stroke="#7B6CF6" stroke-width="3"/>${[0,60,120,180,240,300].map(r=>`<line x1="0" y1="0" x2="${40*Math.cos(r*Math.PI/180)}" y2="${40*Math.sin(r*Math.PI/180)}" stroke="#B9C2D0" stroke-width="2"/>`).join('')}</g>${[0,60,120,180,240,300].map((r,i)=>`<g><animateTransform attributeName="transform" type="rotate" from="${r}" to="${r+360}" dur="14s" repeatCount="indefinite"/><g transform="translate(40,0)"><g><animateTransform attributeName="transform" type="rotate" from="${-r}" to="${-r-360}" dur="14s" repeatCount="indefinite"/><rect x="-7" y="-2" width="14" height="11" rx="3" fill="${['#FF6B6B','#FFD23F','#4CB572','#3D8BEA','#FF7FB0','#FF9F43'][i]}" ${OL}/></g></g></g>`).join('')}<circle r="5" fill="#7B6CF6"/></g>`,
+ rocket:()=>shadow(.4)+PG([[-14,-10],[-24,4],[-10,0]],'#F26B5B',OL)+PG([[14,-10],[24,4],[10,0]],'#F26B5B',OL)+`<path d="M-12 0 v-60 q12-30 24 0 v60z" fill="#F4F7FB" ${OL}/><circle cx="0" cy="-44" r="7" class="win" ${OL}/><path d="M-12 -70 q12-20 24 0" fill="#F26B5B" stroke="#5B4636" stroke-width="1.6"/><path d="M-6 2 q6 16 12 0" fill="#FFC94A"><animate attributeName="opacity" values="1;.4;1" dur=".6s" repeatCount="indefinite"/></path>`,
+ fence:()=>[-30,-15,0,15,30].map(x=>`<rect x="${x-3}" y="${x*.5-24}" width="6" height="24" fill="#FFF4E0" ${OL}/>`).join('')+`<path d="M-33 ${-30*.5-16} L33 ${30*.5-16} M-33 ${-30*.5-8} L33 ${30*.5-8}" stroke="#E6CBA2" stroke-width="4"/>`,
+ campfire:()=>shadow(.4)+[[-14,0],[14,0],[0,8],[0,-8]].map(([x,y])=>ball(x,y,6,'#9A9AA6')).join('')+`<path d="M-14 -2 l28 -6 M-12 -8 l24 8" stroke="#8A5A34" stroke-width="5" stroke-linecap="round"/><path d="M-10 -6 q-2-20 10-34 q12 14 10 34z" fill="#FF9F43" ${OL}><animate attributeName="d" values="M-10 -6 q-2-20 10-34 q12 14 10 34z;M-10 -6 q0-24 8-30 q14 12 12 30z;M-10 -6 q-2-20 10-34 q12 14 10 34z" dur=".8s" repeatCount="indefinite"/></path><path d="M-4 -6 q0-10 4-16 q6 8 4 16z" fill="#FFE27A"/>`,
+ snowman:()=>shadow(.4)+ball(0,-14,16,'#FFFFFF')+ball(0,-40,12,'#FFFFFF')+`<circle cx="-4" cy="-43" r="1.8" fill="#333"/><circle cx="4" cy="-43" r="1.8" fill="#333"/><path d="M0 -39 l10 2 l-10 2z" fill="#FF9F43"/><path d="M-12 -30 q12 6 24 0 v5 q-12 6 -24 0z" fill="#E5533D"/><rect x="-9" y="-62" width="18" height="10" fill="#333"/><rect x="-13" y="-53" width="26" height="3" fill="#333"/>`,
+ tower:()=>shadow(.5)+ibox(.4,92,['#FFE9C7','#F7D9A8','#E6BE80'])+winL(.4,.3,.7,0,20,'door')+winR(.4,.3,.7,40,54)+winR(.4,.3,.7,66,80)+iroof(.5,92,30,'#4CB572','#3E9E5C')+`<circle cx="0" cy="-104" r="0"/><g transform="translate(-8,-70)"><circle r="9" fill="#fff" ${OL}/><path d="M0 0 v-6 M0 0 h5" stroke="#5B4636" stroke-width="1.6"/></g>`,
+ icecart:()=>shadow(.5)+`<g transform="translate(0,-10)">${ibox(.36,22,['#FFF4E0','#BFE6FF','#9ED0F0'])}</g>`+ball(-10,2,5,'#555')+ball(12,2,5,'#555')+`<path d="M0 -40 v-20" stroke="#5B4636" stroke-width="2"/><path d="M-24 -56 q24 -20 48 0z" fill="#FF7FB0" ${OL}/>`
+};
+const TOWN=[['🏠','빨간 지붕 집','house'],['🌳','동글 나무','tree'],['🌷','꽃밭','flowers'],['🛝','미끄럼틀','slide'],['⛲','분수','fountain'],
+ ['🪑','벤치','bench'],['🏡','파란 지붕 집','house2'],['🚗','자동차','car'],['🎪','그네','swing'],['🌲','소나무','pine'],
+ ['🍦','아이스크림 가게','shop'],['💡','가로등','lamp'],['🏰','성','castle'],['🌬️','풍차','windmill'],['⛺','텐트','tent'],
+ ['🪣','우물','well'],['📮','우체통','mailbox'],['🌿','덤불','bush'],['🏖️','모래놀이터','sandbox'],['🎈','열기구','balloon'],
+ ['🎡','관람차','ferris'],['🚀','로켓','rocket'],['🪵','울타리','fence'],['🔥','모닥불','campfire'],['⛄','눈사람','snowman'],['🗼','시계탑','tower'],['🍭','아이스크림 수레','icecart']];
+const ROAD=(gx,gy)=>gy===4||(gx===4&&gy>4);
+const WATER=(gx,gy)=>gx>=7&&gy<=1;
+const TSLOT=[[2,2],[3,5],[1,3],[5,2],[6,5],[0,5],[2,0],[5,6],[3,2],[7,3],[1,6],[6,2],[3,7],[7,6],[0,2],[2,6],[5,0],[1,7],[6,7],[3,0],[8,5],[0,0],[7,8],[2,8],[5,8],[8,3],[0,8],[3,1],[1,1],[6,3]];
+const GROUNDS={grass:['🌱','#9ADB6E','#8CD162','#79B94F'],snow:['❄️','#F4F8FC','#E6EEF7','#C9D6E6'],sand:['🏖️','#F2DDA4','#EAD291','#D9BC72']};
+function townLayout(p,count){p.town=p.town||{};const used=new Set();const out=[];
+  for(let i=0;i<=count;i++){let t=p.town[i];if(t&&!used.has(t[0]+','+t[1])){used.add(t[0]+','+t[1]);out[i]=t;continue}
+    t=null;for(const s of TSLOT.concat(Array.from({length:TN*TN},(_,j)=>[j%TN,Math.floor(j/TN)]))){const k=s[0]+','+s[1];if(!used.has(k)&&!WATER(...s)&&!ROAD(...s)){t=[s[0],s[1],0];break}}
+    if(!t)t=[0,0,0];used.add(t[0]+','+t[1]);if(i<count)p.town[i]=t;out[i]=t}
+  return out}
+function townSVG(k,I){const p=I.p,g=GROUNDS[p.ground]||GROUNDS.grass,lay=townLayout(p,I.gifts);
+  let s=`<g class="sky"><circle cx="${TN*TW-60}" cy="-95" r="34" fill="#FFE066" class="sun"/><g opacity=".95"><animateTransform attributeName="transform" type="translate" values="0 0;60 0;0 0" dur="40s" repeatCount="indefinite"/><path d="M${-TN*TW+40} -80 a18 18 0 0 1 30-14 a22 22 0 0 1 40 4 a16 16 0 0 1 8 30 h-72 a14 14 0 0 1 -6-20z" fill="#fff"/></g><g opacity=".85"><animateTransform attributeName="transform" type="translate" values="0 0;-50 0;0 0" dur="55s" repeatCount="indefinite"/><path d="M-60 -118 a14 14 0 0 1 24-10 a18 18 0 0 1 32 4 a12 12 0 0 1 6 22 h-56 a10 10 0 0 1 -6-16z" fill="#fff"/></g></g>`;
+  // 섬 옆면
+  const L=tXY(0,TN-1),R=tXY(TN-1,0),B=tXY(TN-1,TN-1),[bx,by]=[B[0],B[1]+TH];
+  s+=PG([[L[0]-TW,L[1]],[bx,by],[bx,by+34],[L[0]-TW,L[1]+34]],'#B07A4C',OL)+PG([[bx,by],[R[0]+TW,R[1]],[R[0]+TW,R[1]+34],[bx,by+34]],'#8E5E36',OL);
+  s+=PG([[L[0]-TW,L[1]],[bx,by],[bx,by+8],[L[0]-TW,L[1]+8]],g[3])+PG([[bx,by],[R[0]+TW,R[1]],[R[0]+TW,R[1]+8],[bx,by+8]],g[3]);
+  for(let gy=0;gy<TN;gy++)for(let gx=0;gx<TN;gx++){const[x,y]=tXY(gx,gy);const d=[[x-TW,y],[x,y+TH],[x+TW,y],[x,y-TH]];
+    let f=(gx+gy)%2?g[1]:g[2];if(ROAD(gx,gy))f=(gx+gy)%2?'#EBD9B4':'#E3CFA6';if(WATER(gx,gy))f='#7EC8F2';
+    s+=`<polygon points="${PTS(d)}" fill="${f}" stroke="rgba(0,0,0,.06)" stroke-width="1"/>`;
+    if(!ROAD(gx,gy)&&!WATER(gx,gy)&&(gx*7+gy*3)%4===0)s+=`<path d="M${x-12} ${y+2} l2 -7 l2 7 M${x+8} ${y-4} l2 -6 l2 6" stroke="${g[3]}" stroke-width="2" fill="none" stroke-linecap="round"/>`+((gx+gy)%3===0&&p.ground!=='snow'?`<circle cx="${x-2}" cy="${y+8}" r="2.6" fill="#FFF" opacity=".9"/><circle cx="${x-2}" cy="${y+8}" r="1.1" fill="#FFD23F"/>`:'')}
+  {const[x,y]=tXY(7.5,.5);s+=`<ellipse cx="${x}" cy="${y}" rx="60" ry="24" fill="#9ED9F7" opacity=".7"/><ellipse cx="${x-14}" cy="${y-4}" rx="10" ry="4" fill="#fff" opacity=".6"/><text x="${x+18}" y="${y+6}" font-size="16">🦆</text>`}
+  // 물건 + 동물 (뒤에서 앞으로)
+  const items=[];for(let i=0;i<I.gifts;i++){const t=lay[i];items.push({i,gx:t[0],gy:t[1],f:t[2],d:TOWN[i%TOWN.length][2]})}
+  const nx=lay[I.gifts];items.push({ghost:1,i:I.gifts,gx:nx[0],gy:nx[1],f:0,d:TOWN[I.gifts%TOWN.length][2]});
+  items.sort((a,b)=>(a.gx+a.gy)-(b.gx+b.gy));
+  const today=dayKey(),newOne=stickersOf(k.id).slice(-1)[0]?.d===today&&I.n%(S.level||5)===0;
+  items.forEach(o=>{const[x,y]=tXY(o.gx,o.gy);const body=(TDRAW[o.d]||TDRAW.tree)();
+    s+=o.ghost?`<g class="tg" transform="translate(${x},${y})" opacity=".32">${body}<text y="22" text-anchor="middle" font-size="15" class="tgl">🎁 ${I.toGift}장</text></g>`
+      :`<g class="tobj${newOne&&o.i===I.gifts-1?' tnew':''}" data-ti="${o.i}" data-z="${o.gx+o.gy}" transform="translate(${x},${y})"><g class="tin" style="transform:scaleX(${o.f?-1:1})">${body}</g></g>`});
+  return `<svg id="townSvg" viewBox="${-TN*TW-30} -150 ${TN*TW*2+60} ${TN*TH*2+200}" preserveAspectRatio="xMidYMid meet">${s}<g id="townPet"></g></svg>`}
+/* 동물이 마을 길을 돌아다님 */
+let petWalkT=null;
+function townPetStart(k,I){clearInterval(petWalkT);const svg=$('townSvg');if(!svg)return;const p=I.p,sc=(0.62+I.st*.076)*70;
+  let gx=4,gy=4;const g=$('townPet');g.innerHTML=`<g class="tpw">${petSVG(p.a,{wear:p.wear}).replace('<svg ',`<svg x="${-sc/2}" y="${-sc*.92}" width="${sc}" height="${sc}" `)}</g>`;
+  const place=()=>{const[x,y]=tXY(gx,gy);g.style.transform=`translate(${x}px,${y}px)`;
+    const objs=[...svg.querySelectorAll('.tobj,.tg')];const after=objs.find(o=>{const m=o.getAttribute('transform').match(/translate\(([-\d.]+),([-\d.]+)\)/);return m&&+m[2]>y});
+    if(after)svg.insertBefore(g,after);else svg.appendChild(g)};
+  place();
+  petWalkT=setInterval(()=>{if(cur!=='village'||!document.contains(g)){clearInterval(petWalkT);return}
+    const occ=new Set([...svg.querySelectorAll('.tobj')].map(o=>{const t=townLayout(p,I.gifts)[+o.dataset.ti];return t[0]+','+t[1]}));
+    const nb=[[1,0],[-1,0],[0,1],[0,-1]].map(([a,b])=>[gx+a,gy+b]).filter(([a,b])=>a>=0&&b>=0&&a<TN&&b<TN&&!WATER(a,b)&&!occ.has(a+','+b));
+    if(!nb.length)return;const road=nb.filter(([a,b])=>ROAD(a,b));const pick=(road.length&&Math.random()<.7?road:nb)[Math.floor(Math.random()*(road.length&&Math.random()<.7?road.length:nb.length))]||nb[0];
+    const[ox]=tXY(gx,gy);[gx,gy]=pick;const[nx2]=tXY(gx,gy);g.querySelector('.tpw').style.transform=nx2<ox?'scaleX(-1)':'scaleX(1)';place()},1800)}
+/* 끌어서 칸에 놓기 · 누르면 방향 바꾸기 */
+{let drag=null;
+ const toGrid=(e)=>{const svg=$('townSvg');const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(svg.getScreenCTM().inverse());
+   const u=q.y/TH-1,v=q.x/TW;return[Math.max(0,Math.min(TN-1,Math.round((u+v)/2))),Math.max(0,Math.min(TN-1,Math.round((u-v)/2)))]};
+ document.addEventListener('pointerdown',e=>{const t=e.target.closest('#townSvg .tobj');if(!t)return;e.preventDefault();drag={t,sx:e.clientX,sy:e.clientY,moved:false};try{t.setPointerCapture(e.pointerId)}catch(x){}});
+ document.addEventListener('pointermove',e=>{if(!drag)return;if(Math.abs(e.clientX-drag.sx)+Math.abs(e.clientY-drag.sy)>8)drag.moved=true;if(!drag.moved)return;
+   const[gx,gy]=toGrid(e);const[x,y]=tXY(gx,gy);drag.t.setAttribute('transform',`translate(${x},${y})`);drag.t.classList.add('tdrag');drag.g=[gx,gy];
+   const svg=$('townSvg');const objs=[...svg.querySelectorAll('.tobj,.tg,#townPet')].filter(o=>o!==drag.t);const after=objs.find(o=>{const m=(o.getAttribute('transform')||o.style.transform||'').match(/translate\(([-\d.]+)(?:px)?,\s*([-\d.]+)/);return m&&+m[2]>y});
+   if(after)svg.insertBefore(drag.t,after);else svg.appendChild(drag.t)});
+ const end=()=>{if(!drag)return;const d=drag;drag=null;d.t.classList.remove('tdrag');const k=S.kids.find(x=>x.id===vKid);if(!k)return;const I=petInfo(k),p=I.p,i=+d.t.dataset.ti,lay=townLayout(p,I.gifts);
+   if(d.moved&&d.g){const[gx,gy]=d.g;if(WATER(gx,gy)){renderVillage();return}
+     const other=Object.keys(p.town).find(j=>+j!==i&&+j<I.gifts&&p.town[j][0]===gx&&p.town[j][1]===gy);
+     if(other!=null)p.town[other]=[lay[i][0],lay[i][1],p.town[other][2]||0]; // 자리 바꾸기
+     p.town[i]=[gx,gy,lay[i][2]||0];save();renderVillage();ding()}
+   else{p.town[i]=[lay[i][0],lay[i][1],lay[i][2]?0:1];save();const inn=d.t.querySelector('.tin');inn.style.transform=`scaleX(${p.town[i][2]?-1:1})`;d.t.classList.remove('tboing');void d.t.getBBox();d.t.classList.add('tboing');ding()}};
+ document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-gr]');if(!b)return;const k=S.kids.find(x=>x.id===vKid);if(!k)return;petOf(k).ground=b.dataset.gr;save();renderVillage()});
 
 /* ---------- 날씨 · 미세먼지 (Open-Meteo, 키 없음) ---------- */
 const WMO={0:['☀️','맑아요'],1:['🌤️','대체로 맑아요'],2:['⛅','구름 조금'],3:['☁️','흐려요'],45:['🌫️','안개'],48:['🌫️','안개'],
