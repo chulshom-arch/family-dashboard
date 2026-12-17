@@ -708,7 +708,7 @@ body.evening .news{background:#EEF2FA}
 .stkh .pg{margin-left:auto;display:flex;align-items:center;gap:calc(var(--u)*.4);font-size:calc(var(--u)*1.5);color:var(--soft);white-space:nowrap}
 .stkh .pg button{border:none;background:#EEF3FA;border-radius:999px;width:calc(var(--u)*3.4);height:calc(var(--u)*3.4);font-size:calc(var(--u)*1.6);color:#24344D}
 .stkh .pg button:disabled{opacity:.3}
-.stkg{flex:1;min-height:0;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));gap:calc(var(--u)*.5)}
+.stkg{flex:1;min-height:0;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));gap:calc(var(--u)*.4)}
 .stkg .s{position:relative;border-radius:50%;aspect-ratio:1;max-height:100%;margin:auto;width:100%;display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*2.6)}
 .stkg .s.e{border:calc(var(--u)*.18) dashed #CBD6E6;color:#B8C4D6;font-family:Nunito,Jua,sans-serif;font-weight:900;font-size:calc(var(--u)*1.2)}
 .stkg .s.f{box-shadow:0 calc(var(--u)*.25) 0 rgba(36,52,77,.15),inset 0 0 0 calc(var(--u)*.25) #fff;animation:stkpop .4s ease}
@@ -907,7 +907,7 @@ body.evening .news{background:#EEF2FA}
       <p class="hint" id="pNow"></p>
       <h3 style="margin-top:calc(var(--u)*1.4)">🧹 기타</h3>
       <label>🔒 설정 비밀번호 (숫자 4자리)</label><input id="sPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000">
-      <p class="hint" id="verInfo">버전 2026-12-17e · 화면이 옛날 모습이면 <button class="tadd" id="reloadBtn" type="button">🔄 새로 불러오기</button></p>
+      <p class="hint" id="verInfo">버전 2026-12-17f · 화면이 옛날 모습이면 <button class="tadd" id="reloadBtn" type="button">🔄 새로 불러오기</button></p>
       <p class="hint" id="pinMsg">설정에 들어갈 때 물어봐요. 처음 비밀번호는 0000이에요.</p>
       <button class="sbtn dan" id="clrToday">오늘 체크 모두 풀기</button>
       <button class="sbtn dan" id="clrAll">스티커·친구 모두 지우기</button>
@@ -1575,21 +1575,21 @@ document.addEventListener('pointerdown',()=>requestWake(),{passive:true});
 
 /* 구글 시트 동기화는 사용자 요청으로 뺌 (2026-12-17): 예전에 넣은 연결 정보도 지움 */
 if(S.sync||S.rev){delete S.sync;delete S.rev;localSave()}try{localStorage.removeItem(KEY+'.base')}catch(e){}
-/* ---------- ⭐ 스티커판: 아이마다 60칸, 다 차면 다음 판 ---------- */
+/* ---------- ⭐ 스티커판: 아이마다 80칸, 다 차면 다음 판 ---------- */
 const STK_EMO={morning:['☀️','🌈','🌻','🐣','🍎'],evening:['🌙','⭐','🦉','🌟','🛁'],clean:['🧹','✨','🧸','🫧','🪣'],parent:['💖','👍','🎖️','🍭','🎈']};
 const stkPage={};
-function renderStk(){const html=S.kids.map(k=>{const list=stickersOf(k.id),n=list.length,last=Math.max(0,Math.ceil(n/60)-1);
+function renderStk(){const html=S.kids.map(k=>{const list=stickersOf(k.id),n=list.length,last=Math.max(0,Math.ceil(n/80)-1);
   let p=stkPage[k.id];if(p==null||p>last)p=last;stkPage[k.id]=p;
-  const pg=list.slice(p*60,p*60+60),today=dayKey();
-  const cells=Array.from({length:60},(_,i)=>{const s=pg[i],no=p*60+i+1;if(!s)return `<div class="s e${no%10===0?' goal':''}">${no}</div>`;
+  const pg=list.slice(p*80,p*80+80),today=dayKey();
+  const cells=Array.from({length:80},(_,i)=>{const s=pg[i],no=p*80+i+1;if(!s)return `<div class="s e${no%10===0?' goal':''}">${no}</div>`;
     const set=STK_EMO[s.r]||STK_EMO.parent,em=set[(no-1)%set.length],dt=String(s.d||'').slice(5).replace('-','/');
     return `<div class="s f ${STK_EMO[s.r]?s.r:'parent'}${s.d===today?' new':''}" title="${esc(dt+' '+(s.why||''))}">${em}</div>`}).join('');
-  const full=Math.floor(n/60),cnt=t=>list.filter(s=>s.r===t).length;
+  const full=Math.floor(n/80),cnt=t=>list.filter(s=>s.r===t).length;
   return `<div class="box stkb"><div class="stkh"><span class="av">${kidSVG(k,'happy')}</span><span class="nm" style="background:${k.color}">${esc(k.name)}</span>
-    <span class="ct">모은 스티커 <b class="num">${n}</b>장<br>${full?`🏆 다 채운 판 ${full}개`:`60장 모으면 판 완성!`}</span>
+    <span class="ct">모은 스티커 <b class="num">${n}</b>장<br>${full?`🏆 다 채운 판 ${full}개`:`80장 모으면 판 완성!`}</span>
     <span class="pg"><button data-sp="${k.id}|-1"${p<=0?' disabled':''}>‹</button>${p+1}번째 판<button data-sp="${k.id}|1"${p>=last?' disabled':''}>›</button></span></div>
     <div class="stkg">${cells}</div>
-    <div class="stkf"><span>☀️ 아침 ${cnt('morning')}</span><span>🌙 저녁 ${cnt('evening')}</span><span>🧹 정리 ${cnt('clean')}</span><span>💖 칭찬 ${cnt('parent')}</span><span>· 이번 판 ${pg.length}/60</span></div></div>`}).join('');
+    <div class="stkf"><span>☀️ 아침 ${cnt('morning')}</span><span>🌙 저녁 ${cnt('evening')}</span><span>🧹 정리 ${cnt('clean')}</span><span>💖 칭찬 ${cnt('parent')}</span><span>· 이번 판 ${pg.length}/80</span></div></div>`}).join('');
   $('stkWrap').innerHTML=html}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sp]');if(!b)return;const[id,d]=b.dataset.sp.split('|');stkPage[id]=(stkPage[id]||0)+(+d);renderStk()});
 /* ---------- 설정 코드 (다른 기기로 옮기기) ---------- */
