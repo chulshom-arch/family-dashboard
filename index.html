@@ -693,35 +693,9 @@ body.focus .eggmini{cursor:default}
   .egg .meter,.egg .chain,.egg .lvbox,.egg .log{max-width:calc(var(--u)*58)}
   .village{min-height:calc(var(--u)*28)}
 }
-/* ===== 저녁 어두운 화면 (2026-12-17 요청: 저녁 모드부터 잘 때까지 어둡게) ===== */
-body.evening{--card:#22325A;--tile:#2B3D69;--pill:#2A3B66;--ink:#ECF2FF;--soft:#A6B6D8;--line:#3F5082}
-body.evening input,body.evening select,body.evening textarea{color:#24344D}
-body.evening .sbox,body.evening #modal .card,body.evening .pbox,body.evening #emoPop{--ink:#24344D;--soft:#7A889C;--line:#C9D9EA;--card:#FFFDF8;--tile:#fff;--pill:#fff;color:#24344D}
-body.evening .tabs button{background:#2A3B66}
-body.evening .tabs button.on{background:#4A5E94;color:#fff}
-body.evening .rswitch{background:#2A3B66}
-body.evening .rsw,body.evening .rtoggle,body.evening .btn.gray{background:#33467A;box-shadow:none}
-body.evening .late{background:#5A3355}
-body.evening .wact,body.evening .wact.snow,body.evening .wact.cold,body.evening .wact.hot,body.evening .wact.sun,body.evening .wact.cloud{background:rgba(255,255,255,.08)}
-body.evening .parents .pr,body.evening .week,body.evening .tile .ok,body.evening .slots div,body.evening .lvbox,body.evening .mcal .c,body.evening .chips button{background:#2B3D69}
-body.evening .chips button{border-color:#4A5C88}
-body.evening .eggmini .er{background:rgba(140,210,120,.14)}
-body.evening .eggmini .bar,body.evening .meter{background:#3A4B78}
-body.evening .tile.done,body.evening .alldone.day{background:#2F5A48;box-shadow:0 calc(var(--u)*.45) 0 #23463A;color:#D2F2DC}
-body.evening .news{background:#22325A}
-body.evening .news .tag{color:#24344D}
-body.evening .ktodo{background:#2A3760}
-body.evening .ksch .sr{background:#34467A}
-body.evening .ksch .sr.bus,body.evening .ktodo .ksch .sr.more{background:#46446E}
-body.evening .ksch .sr.next,body.evening .ksch .sr.fresh{background:#5A3355!important}
-body.evening .mcal .c.td{background:#5A2E3A}
-body.evening .mcal .c.sel{background:#2E4F86}
-body.evening .dd,body.evening .warn{background:#46446E}
-body.evening .cleantip{background:#2C5248}
-body.evening .calnav button{background:#2B3D69;border-color:#A6B6D8}
-body.evening .rsw button.on{background:#FFD66B;color:#24344D}
-body.evening .ktodo .kh{color:#F2D27A}
-body.evening .village{filter:brightness(.72) saturate(.9)}
+/* ===== 저녁 어두운 화면 (2026-12-17): 배경만 밤 색, 카드는 밝게 (사용자: 카드까지 어두우면 잘 안 보임) ===== */
+body.evening{--card:#EEF2FA;--tile:#FFFFFF;--pill:#F4F7FC}
+body.evening .news{background:#EEF2FA}
 </style>
 </head>
 <body>
@@ -902,7 +876,7 @@ body.evening .village{filter:brightness(.72) saturate(.9)}
       <p class="hint" id="pNow"></p>
       <h3 style="margin-top:calc(var(--u)*1.4)">🧹 기타</h3>
       <label>🔒 설정 비밀번호 (숫자 4자리)</label><input id="sPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000">
-      <p class="hint" id="verInfo">버전 2026-12-17c · 화면이 옛날 모습이면 <button class="tadd" id="reloadBtn" type="button">🔄 새로 불러오기</button></p>
+      <p class="hint" id="verInfo">버전 2026-12-17d · 화면이 옛날 모습이면 <button class="tadd" id="reloadBtn" type="button">🔄 새로 불러오기</button></p>
       <p class="hint" id="pinMsg">설정에 들어갈 때 물어봐요. 처음 비밀번호는 0000이에요.</p>
       <button class="sbtn dan" id="clrToday">오늘 체크 모두 풀기</button>
       <button class="sbtn dan" id="clrAll">스티커·친구 모두 지우기</button>
