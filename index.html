@@ -521,6 +521,14 @@ body.focus .eggmini{cursor:default}
 /* 반복 일정 편집기 */
 .sched-ed{display:flex;flex-direction:column;gap:6px;margin:4px 0 8px}
 .srow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:#F6F9FD;border-radius:8px;padding:6px 8px}
+.srow.bad{box-shadow:0 0 0 2px var(--red);background:#FFF0EE}
+.ktodo.dense .ksch{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:calc(var(--u)*.35) calc(var(--u)*.4)!important}
+.ktodo.dense .ksch .sr{font-size:calc(var(--u)*1.2)!important;padding:calc(var(--u)*.2) calc(var(--u)*.4)!important}
+.ktodo.dense .ksch .sr b{font-size:calc(var(--u)*1.1)!important;width:calc(var(--u)*3.4)!important}
+.ktodo.dense .ksch .sr .ic{display:none!important}
+.ktodo .ksch .sr.cut{display:none}
+.ktodo .ksch .sr.more{justify-content:center;color:var(--soft);background:#FFF7DA}
+.ktodo.hidepast .ksch .sr.past{display:none}
 .srow select,.srow input{font:inherit;font-size:15px;padding:4px 6px;border:1px solid #D5DEE9;border-radius:6px;background:#fff;width:auto}
 .srow .se-x{flex:1;min-width:120px}
 .srow .se-mdv{width:56px}
@@ -911,7 +919,7 @@ let S;
 try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=Object.assign({},DEF)}
 S.day=Object.assign({},DEF.day,S.day);
 /* 아이 이름 색이 비슷하면 둘째 색을 다른 계열로 (2026-12-16) */
-(function(){const hue=c=>{const n=parseInt((c||'#000').slice(1),16),r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n&255)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;if(!d)return 0;let h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;return(h*60+360)%360};
+if(!S.colorFixed)(function(){S.colorFixed=true;const hue=c=>{const n=parseInt((c||'#000').slice(1),16),r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n&255)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;if(!d)return 0;let h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;return(h*60+360)%360};
   const PAL=['#38A8E8','#3FBF6E','#F28C28','#A879E6','#F06292'];let ch=false;
   S.kids.forEach((k,i)=>{for(let j=0;j<i;j++){const d=Math.abs(hue(k.color)-hue(S.kids[j].color));if(Math.min(d,360-d)<45){k.color=PAL.find(p=>S.kids.every((o,m)=>m===i||Math.min(Math.abs(hue(p)-hue(o.color)),360-Math.abs(hue(p)-hue(o.color)))>=45))||PAL[i];ch=true}}});
   if(ch)try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}})();
@@ -1137,7 +1145,14 @@ function renderMain(){
   });
   h+=miniCalHTML();
   $('main').innerHTML=h;
+  requestAnimationFrame(fitSched);
 }
+/* 오늘 일정이 칸을 넘치면: 촘촘하게 → 지난 일정 숨김 → 그래도 넘치면 뒤쪽을 "+N개"로 */
+function fitSched(){document.querySelectorAll('#main .ktodo').forEach(b=>{const over=()=>b.scrollHeight>b.clientHeight+2;
+  b.classList.remove('dense','hidepast');b.querySelectorAll('.sr.cut').forEach(r=>r.classList.remove('cut'));b.querySelector('.more')?.remove();
+  if(over())b.classList.add('dense');if(over())b.classList.add('hidepast');
+  const rows=[...b.querySelectorAll('.sr:not(.past)')];let n=0;while(over()&&rows.length>1){rows.pop().classList.add('cut');n++}
+  if(n){const t=b.querySelector('.ksch');t.insertAdjacentHTML('beforeend',`<div class="sr more">+${n}개 더</div>`);while(over()){const r=[...b.querySelectorAll('.sr:not(.past):not(.cut):not(.more)')].pop();if(!r)break;r.classList.add('cut');n++;b.querySelector('.more').textContent=`+${n}개 더`}}})}
 function kidTodoHTML(k){
   const now=new Date(),wd=now.getDay(),m=nowMin();
   const it=(k.sched||[]).filter(x=>occurs(x,now)).map(x=>({t:x.t,e:x.e||'📌',x:x.x,cls:/버스/.test(x.x)?'bus':'aca'}));
@@ -1635,7 +1650,7 @@ function readSchedEd(el){const wn=weekNo(new Date());return[...el.querySelectorA
   if(rep==='daily')o.d=[0,1,2,3,4,5,6];if(rep==='weekdays')o.d=[1,2,3,4,5];
   return o}).filter(Boolean).sort((a,b)=>a.t.localeCompare(b.t))}
 document.addEventListener('change',e=>{const r=e.target.closest('.srow');if(r&&e.target.classList.contains('se-r'))r.dataset.rep=e.target.value});
-document.addEventListener('click',e=>{const a=e.target.closest('.se-add');if(a){e.preventDefault();a.insertAdjacentHTML('beforebegin',schedRowHTML({rep:'weekly',d:[1],t:'16:00',e:'📌',x:''}));return}
+document.addEventListener('click',e=>{const a=e.target.closest('.se-add');if(a){e.preventDefault();a.insertAdjacentHTML('beforebegin',schedRowHTML({rep:'weekly',d:[new Date().getDay()],t:'16:00',e:'📌',x:''}));return}
   const d=e.target.closest('.se-del');if(d){e.preventDefault();d.closest('.srow').remove()}});
 function schedText(k){return(k.sched||[]).map(x=>{const d=x.d.slice().sort();const ds=d.join()==='1,2,3,4,5'?'평일':d.length===7?'매일':d.map(i=>DAYC[i]).join('');return `${ds} ${x.t} ${x.e||''} ${x.x}`.replace(/\s+/g,' ')}).join('\n')}
 function parseSched(txt){return txt.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const m=l.match(/^(\S+)\s+(\d{1,2}):(\d{2})\s+(.+)$/);if(!m)return null;
@@ -1668,6 +1683,9 @@ function openSet(){
 $('addKid').onclick=()=>{readKids();S.kids.push({id:'k'+uid(),name:'동생',birth:'',color:'#3FBF6E',hair:'#5A3A22',morning:MORNING.map(a=>a.slice()),evening:[['🛁','목욕'],['🪥','양치']]});kidEditor()};
 $('kidEdit').addEventListener('click',e=>{const b=e.target.closest('[data-kd]');if(b){readKids();S.kids.splice(+b.dataset.kd,1);kidEditor()}});
 $('saveSet').onclick=()=>{
+  {let bad=null;document.querySelectorAll('.sched-ed .srow').forEach(r=>{const rep=r.querySelector('.se-r').value,t=r.querySelector('.se-t').value,x=r.querySelector('.se-x').value.trim(),nod=(rep==='weekly'||rep==='biweekly')&&!r.querySelector('.dchk input:checked');
+    const blank=!t&&!x;const miss=!blank&&(!t||!x||nod);r.classList.toggle('bad',miss);if(miss&&!bad)bad=r;if(blank)r.remove()});
+   if(bad){bad.scrollIntoView({block:'center',behavior:'smooth'});alert('빨간 줄의 반복 일정에 '+(!bad.querySelector('.se-t').value?'시간':!bad.querySelector('.se-x').value.trim()?'내용':'요일')+'을 넣어 주세요.');return}}
   readKids();const v=id=>$(id).value;
   ['sMs:ms','sDepart:depart','sBed:bed','sNs:ns','sNe:ne','sReset:reset'].forEach(p=>{const[a,b]=p.split(':');if(v(a))S[b]=v(a)});
   S.c24=v('s24');S.lock=v('sLock');S.dest=v('sDest');S.limit=v('sLimit');S.voice=v('sVoice');S.focus=v('sFocus');
