@@ -767,6 +767,29 @@ body.evening .village{background:linear-gradient(180deg,#1B2A55 0%,#33467A 70%,#
 body.evening #townSvg .win{fill:#FFE27A}
 body.evening #townSvg .lampg{opacity:.45}
 body.evening #townSvg .sun{fill:#FFF3C4;r:26}
+.tnext{position:absolute;left:50%;bottom:calc(var(--u)*1);transform:translateX(-50%);display:flex;align-items:center;gap:calc(var(--u)*1);background:rgba(255,255,255,.92);border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*.4) calc(var(--u)*1.2);box-shadow:0 calc(var(--u)*.3) 0 rgba(40,60,90,.15);white-space:nowrap;z-index:3;color:#24344D}
+.tnext .th{width:calc(var(--u)*8.5);height:calc(var(--u)*9.5);margin:calc(var(--u)*-1.2) 0 calc(var(--u)*-.6);flex:none;animation:pbreath 1.6s ease-in-out infinite alternate}
+.tnext .th svg,.tnext .ta svg,.tidx svg{width:100%;height:100%}
+.tnext .tx{display:flex;flex-direction:column;min-width:calc(var(--u)*14)}
+.tnext .tx small{font-size:calc(var(--u)*1.2);color:#7A889C}
+.tnext .tx b{font-weight:normal;font-size:calc(var(--u)*2.2)}
+.tnext .tb{height:calc(var(--u)*1);border-radius:999px;background:#EEF1F6;overflow:hidden;margin-top:calc(var(--u)*.3)}
+.tnext .tb i{display:block;height:100%;background:linear-gradient(90deg,#FFD36B,#FF9EC0)}
+.tnext .tc{display:flex;flex-direction:column;align-items:center;line-height:1}
+.tnext .tc b{font-size:calc(var(--u)*3.4);color:var(--pink)}
+.tnext .tc span{font-size:calc(var(--u)*1.3);color:#7A889C}
+.tnext .ta{display:flex;gap:calc(var(--u)*.4);border-left:calc(var(--u)*.15) dashed #DCE5F0;padding-left:calc(var(--u)*.8);opacity:.55}
+.tnext .ta div{width:calc(var(--u)*3.6);height:calc(var(--u)*4.6);position:relative;filter:grayscale(.6)}
+.tnext .ta span{position:absolute;left:0;right:0;bottom:calc(var(--u)*-.6);text-align:center;font-size:calc(var(--u)*1);color:#7A889C}
+.tidx{position:absolute;left:calc(var(--u)*.8);top:calc(var(--u)*.8);display:grid;grid-template-columns:repeat(9,calc(var(--u)*2.7));gap:calc(var(--u)*.2);background:rgba(255,255,255,.8);border-radius:calc(var(--u)*.8);padding:calc(var(--u)*.4);z-index:3}
+.tidx div{height:calc(var(--u)*3.4);display:flex;flex-direction:column;align-items:center;border-radius:calc(var(--u)*.4)}
+.tidx div svg{height:calc(var(--u)*2.4)}
+.tidx span{font-size:calc(var(--u)*.85);line-height:1;color:#7A889C}
+.tidx .got span{color:#2F9E5B}
+.tidx .lk svg{filter:grayscale(1);opacity:.4}
+.tidx .nx{background:#FFF0F6;box-shadow:0 0 0 calc(var(--u)*.15) var(--pink)}
+.tidx .nx span{color:var(--pink)}
+@media (orientation:portrait){.tidx{grid-template-columns:repeat(9,calc(var(--u)*3.2))}.tidx div{height:calc(var(--u)*4)}.tidx div svg{height:calc(var(--u)*2.9)}}
 .grsel{position:absolute;right:calc(var(--u)*1);top:calc(var(--u)*1);display:flex;gap:calc(var(--u)*.4)}
 .grsel button{width:calc(var(--u)*4);height:calc(var(--u)*4);border-radius:50%;border:calc(var(--u)*.2) solid #fff;background:rgba(255,255,255,.7);font-size:calc(var(--u)*2)}
 .grsel button.on{border-color:var(--pink);background:#fff}
@@ -963,7 +986,7 @@ body.evening .village{filter:none}
       <p class="hint" id="pNow"></p>
       <h3 style="margin-top:calc(var(--u)*1.4)">🧹 기타</h3>
       <label>🔒 설정 비밀번호 (숫자 4자리)</label><input id="sPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000">
-      <p class="hint" id="verInfo">버전 2026-12-17h · 화면이 옛날 모습이면 <button class="tadd" id="reloadBtn" type="button">🔄 새로 불러오기</button></p>
+      <p class="hint" id="verInfo">버전 2026-12-17i · 화면이 옛날 모습이면 <button class="tadd" id="reloadBtn" type="button">🔄 새로 불러오기</button></p>
       <p class="hint" id="pinMsg">설정에 들어갈 때 물어봐요. 처음 비밀번호는 0000이에요.</p>
       <button class="sbtn dan" id="clrToday">오늘 체크 모두 풀기</button>
       <button class="sbtn dan" id="clrAll">스티커·친구 모두 지우기</button>
@@ -1569,6 +1592,7 @@ function renderVillage(){
     <div class="log">${log}</div>`;
   $('vTitle').innerHTML=`${esc(k.name)}의 동물 마을<small>🎁 선물 ${I.gifts}개 · 다음 선물까지 ${I.toGift}장</small>`;
   $('vScene').innerHTML=townSVG(k,I)+`<div class="grsel">${Object.entries(GROUNDS).map(([g,v])=>`<button data-gr="${g}" class="${(p.ground||'grass')===g?'on':''}">${v[0]}</button>`).join('')}</div>`
+    +townNextHTML(I)+townIndexHTML(I)
     +(I.gifts?'':`<div class="vempty">스티커 ${S.level||5}장마다 마을에 선물이 생겨요 🎁<br><small>선물은 끌어서 옮기고, 누르면 방향이 바뀌어요</small></div>`);
   save();townPetStart(k,I);
 }
@@ -1702,6 +1726,15 @@ function townPetStart(k,I){clearInterval(petWalkT);const svg=$('townSvg');if(!sv
    else{p.town[i]=[lay[i][0],lay[i][1],lay[i][2]?0:1];save();const inn=d.t.querySelector('.tin');inn.style.transform=`scaleX(${p.town[i][2]?-1:1})`;d.t.classList.remove('tboing');void d.t.getBBox();d.t.classList.add('tboing');ding()}};
  document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-gr]');if(!b)return;const k=S.kids.find(x=>x.id===vKid);if(!k)return;petOf(k).ground=b.dataset.gr;save();renderVillage()});
+
+const tThumb=d=>`<svg viewBox="-62 -142 124 170">${(TDRAW[d]||TDRAW.tree)()}</svg>`;
+function townNextHTML(I){const T=S.level||5,i=I.gifts,[e,nm,d]=TOWN[i%TOWN.length],after=[1,2].map(j=>TOWN[(i+j)%TOWN.length]);
+  return `<div class="tnext"><div class="th">${tThumb(d)}</div><div class="tx"><small>다음 선물</small><b>${esc(nm)}</b>
+    <div class="tb"><i style="width:${I.giftProg*100}%"></i></div></div><div class="tc"><b class="num">${I.toGift}</b><span>장 더!</span></div>
+    <div class="ta">${after.map((t,j)=>`<div title="${esc(t[1])}">${tThumb(t[2])}<span class="num">${(i+j+2)*T}</span></div>`).join('')}</div></div>`}
+function townIndexHTML(I){const T=S.level||5;
+  return `<div class="tidx">${TOWN.map((t,i)=>{const need=(i+1)*T,st=i<I.gifts?'got':i===I.gifts?'nx':'lk';
+    return `<div class="${st}" title="${esc(t[1])} · ${need}장">${tThumb(t[2])}<span class="num">${st==='got'?'✓':need}</span></div>`}).join('')}</div>`}
 
 /* ---------- 날씨 · 미세먼지 (Open-Meteo, 키 없음) ---------- */
 const WMO={0:['☀️','맑아요'],1:['🌤️','대체로 맑아요'],2:['⛅','구름 조금'],3:['☁️','흐려요'],45:['🌫️','안개'],48:['🌫️','안개'],
