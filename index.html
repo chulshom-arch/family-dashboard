@@ -800,6 +800,11 @@ body.evening #townSvg .sun{fill:#FFF3C4;r:26}
 .eggmini .dn svg{width:100%;height:100%}
 .eggmini .fr{font-size:calc(var(--u)*1.8)}
 body.evening .village{filter:none}
+@media (orientation:landscape){.vwrap{grid-template-columns:1fr 3fr!important}.ppick button,.wear button{flex:0 1 calc(var(--u)*3.6);width:auto;height:auto;aspect-ratio:1;min-width:0}.wear button{font-size:calc(var(--u)*2)}.ppick,.wear{gap:calc(var(--u)*.3)}}
+.tnext{left:calc(var(--u)*.8)!important;transform:none!important;bottom:calc(var(--u)*.8)!important;padding:calc(var(--u)*.3) calc(var(--u)*1)!important}
+.tnext .th{width:calc(var(--u)*7)!important;height:calc(var(--u)*7.8)!important}
+.tnext .tx b{font-size:calc(var(--u)*1.9)!important}
+.tnext .tc b{font-size:calc(var(--u)*3)!important}
 </style>
 </head>
 <body>
@@ -986,7 +991,7 @@ body.evening .village{filter:none}
       <p class="hint" id="pNow"></p>
       <h3 style="margin-top:calc(var(--u)*1.4)">🧹 기타</h3>
       <label>🔒 설정 비밀번호 (숫자 4자리)</label><input id="sPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000">
-      <p class="hint" id="verInfo">버전 2026-12-17i · 화면이 옛날 모습이면 <button class="tadd" id="reloadBtn" type="button">🔄 새로 불러오기</button></p>
+      <p class="hint" id="verInfo">버전 2026-12-17j · 화면이 옛날 모습이면 <button class="tadd" id="reloadBtn" type="button">🔄 새로 불러오기</button></p>
       <p class="hint" id="pinMsg">설정에 들어갈 때 물어봐요. 처음 비밀번호는 0000이에요.</p>
       <button class="sbtn dan" id="clrToday">오늘 체크 모두 풀기</button>
       <button class="sbtn dan" id="clrAll">스티커·친구 모두 지우기</button>
@@ -1695,7 +1700,7 @@ function townSVG(k,I){const p=I.p,g=GROUNDS[p.ground]||GROUNDS.grass,lay=townLay
   items.forEach(o=>{const[x,y]=tXY(o.gx,o.gy);const body=(TDRAW[o.d]||TDRAW.tree)();
     s+=o.ghost?`<g class="tg" transform="translate(${x},${y})" opacity=".32">${body}<text y="22" text-anchor="middle" font-size="15" class="tgl">🎁 ${I.toGift}장</text></g>`
       :`<g class="tobj${newOne&&o.i===I.gifts-1?' tnew':''}" data-ti="${o.i}" data-z="${o.gx+o.gy}" transform="translate(${x},${y})"><g class="tin" style="transform:scaleX(${o.f?-1:1})">${body}</g></g>`});
-  return `<svg id="townSvg" viewBox="${-TN*TW-30} -150 ${TN*TW*2+60} ${TN*TH*2+200}" preserveAspectRatio="xMidYMid meet">${s}<g id="townPet"></g></svg>`}
+  return `<svg id="townSvg" viewBox="${-TN*TW-6} -122 ${TN*TW*2+12} ${TN*TH*2+156}" preserveAspectRatio="xMidYMid meet">${s}<g id="townPet"></g></svg>`}
 /* 동물이 마을 길을 돌아다님 */
 let petWalkT=null;
 function townPetStart(k,I){clearInterval(petWalkT);const svg=$('townSvg');if(!svg)return;const p=I.p,sc=(0.62+I.st*.076)*70;
