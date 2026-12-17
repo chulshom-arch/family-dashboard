@@ -991,7 +991,7 @@ body.evening .village{filter:none}
       <p class="hint" id="pNow"></p>
       <h3 style="margin-top:calc(var(--u)*1.4)">🧹 기타</h3>
       <label>🔒 설정 비밀번호 (숫자 4자리)</label><input id="sPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000">
-      <p class="hint" id="verInfo">버전 2026-12-17j · 화면이 옛날 모습이면 <button class="tadd" id="reloadBtn" type="button">🔄 새로 불러오기</button></p>
+      <p class="hint" id="verInfo">버전 2026-12-17k · 화면이 옛날 모습이면 <button class="tadd" id="reloadBtn" type="button">🔄 새로 불러오기</button></p>
       <p class="hint" id="pinMsg">설정에 들어갈 때 물어봐요. 처음 비밀번호는 0000이에요.</p>
       <button class="sbtn dan" id="clrToday">오늘 체크 모두 풀기</button>
       <button class="sbtn dan" id="clrAll">스티커·친구 모두 지우기</button>
@@ -1624,7 +1624,7 @@ function renderEggMini(){
   el.innerHTML=h;
 }
 /* ---------- 🏘️ 입체 마을 (아이소메트릭 칸, 직접 그린 건물·소품) ---------- */
-const TN=9,TW=50,TH=25; // 9×9 칸, 칸 반폭 50·반높이 25 (SVG 단위)
+const TN=11,TW=50,TH=25; // 11×11 칸, 칸 반폭 50·반높이 25 (SVG 단위)
 const tXY=(gx,gy)=>[(gx-gy)*TW,(gx+gy+1)*TH];
 const PTS=a=>a.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
 const PG=(a,f,x='')=>`<polygon points="${PTS(a)}" fill="${f}" ${x}/>`;
@@ -1672,12 +1672,12 @@ const TOWN=[['🏠','빨간 지붕 집','house'],['🌳','동글 나무','tree']
  ['🍦','아이스크림 가게','shop'],['💡','가로등','lamp'],['🏰','성','castle'],['🌬️','풍차','windmill'],['⛺','텐트','tent'],
  ['🪣','우물','well'],['📮','우체통','mailbox'],['🌿','덤불','bush'],['🏖️','모래놀이터','sandbox'],['🎈','열기구','balloon'],
  ['🎡','관람차','ferris'],['🚀','로켓','rocket'],['🪵','울타리','fence'],['🔥','모닥불','campfire'],['⛄','눈사람','snowman'],['🗼','시계탑','tower'],['🍭','아이스크림 수레','icecart']];
-const ROAD=(gx,gy)=>gy===4||(gx===4&&gy>4);
-const WATER=(gx,gy)=>gx>=7&&gy<=1;
-const TSLOT=[[2,2],[3,5],[1,3],[5,2],[6,5],[0,5],[2,0],[5,6],[3,2],[7,3],[1,6],[6,2],[3,7],[7,6],[0,2],[2,6],[5,0],[1,7],[6,7],[3,0],[8,5],[0,0],[7,8],[2,8],[5,8],[8,3],[0,8],[3,1],[1,1],[6,3]];
+const ROAD=(gx,gy)=>gy===5||(gx===5&&gy>5);
+const WATER=(gx,gy)=>gx>=9&&gy<=1;
+const TSLOT=[[3,3],[4,6],[2,4],[6,3],[7,6],[1,6],[3,1],[6,7],[4,3],[8,4],[2,7],[7,3],[4,8],[8,7],[1,3],[3,7],[6,1],[2,8],[7,8],[4,1],[9,6],[1,1],[8,9],[3,9],[6,9],[9,4],[1,9],[4,2],[2,2],[7,4],[1,10],[4,10],[7,10],[10,7],[10,3],[0,4],[4,0],[8,0],[0,10],[10,10],[10,5]];
 const GROUNDS={grass:['🌱','#9ADB6E','#8CD162','#79B94F'],snow:['❄️','#F4F8FC','#E6EEF7','#C9D6E6'],sand:['🏖️','#F2DDA4','#EAD291','#D9BC72']};
-function townLayout(p,count){p.town=p.town||{};const used=new Set();const out=[];
-  for(let i=0;i<=count;i++){let t=p.town[i];if(t&&!used.has(t[0]+','+t[1])){used.add(t[0]+','+t[1]);out[i]=t;continue}
+function townLayout(p,count){p.town=p.town||{};if(p.tv!==11){for(const i in p.town){const t=p.town[i];t[0]=Math.min(TN-1,t[0]+1);t[1]=Math.min(TN-1,t[1]+1)}p.tv=11}const used=new Set();const out=[];
+  for(let i=0;i<=count;i++){let t=p.town[i];if(t&&!used.has(t[0]+','+t[1])&&!ROAD(t[0],t[1])&&!WATER(t[0],t[1])){used.add(t[0]+','+t[1]);out[i]=t;continue}
     t=null;for(const s of TSLOT.concat(Array.from({length:TN*TN},(_,j)=>[j%TN,Math.floor(j/TN)]))){const k=s[0]+','+s[1];if(!used.has(k)&&!WATER(...s)&&!ROAD(...s)){t=[s[0],s[1],0];break}}
     if(!t)t=[0,0,0];used.add(t[0]+','+t[1]);if(i<count)p.town[i]=t;out[i]=t}
   return out}
@@ -1691,7 +1691,7 @@ function townSVG(k,I){const p=I.p,g=GROUNDS[p.ground]||GROUNDS.grass,lay=townLay
     let f=(gx+gy)%2?g[1]:g[2];if(ROAD(gx,gy))f=(gx+gy)%2?'#EBD9B4':'#E3CFA6';if(WATER(gx,gy))f='#7EC8F2';
     s+=`<polygon points="${PTS(d)}" fill="${f}" stroke="rgba(0,0,0,.06)" stroke-width="1"/>`;
     if(!ROAD(gx,gy)&&!WATER(gx,gy)&&(gx*7+gy*3)%4===0)s+=`<path d="M${x-12} ${y+2} l2 -7 l2 7 M${x+8} ${y-4} l2 -6 l2 6" stroke="${g[3]}" stroke-width="2" fill="none" stroke-linecap="round"/>`+((gx+gy)%3===0&&p.ground!=='snow'?`<circle cx="${x-2}" cy="${y+8}" r="2.6" fill="#FFF" opacity=".9"/><circle cx="${x-2}" cy="${y+8}" r="1.1" fill="#FFD23F"/>`:'')}
-  {const[x,y]=tXY(7.5,.5);s+=`<ellipse cx="${x}" cy="${y}" rx="60" ry="24" fill="#9ED9F7" opacity=".7"/><ellipse cx="${x-14}" cy="${y-4}" rx="10" ry="4" fill="#fff" opacity=".6"/><text x="${x+18}" y="${y+6}" font-size="16">🦆</text>`}
+  {const[x,y]=tXY(9.5,.5);s+=`<ellipse cx="${x}" cy="${y}" rx="60" ry="24" fill="#9ED9F7" opacity=".7"/><ellipse cx="${x-14}" cy="${y-4}" rx="10" ry="4" fill="#fff" opacity=".6"/><text x="${x+18}" y="${y+6}" font-size="16">🦆</text>`}
   // 물건 + 동물 (뒤에서 앞으로)
   const items=[];for(let i=0;i<I.gifts;i++){const t=lay[i];items.push({i,gx:t[0],gy:t[1],f:t[2],d:TOWN[i%TOWN.length][2]})}
   const nx=lay[I.gifts];items.push({ghost:1,i:I.gifts,gx:nx[0],gy:nx[1],f:0,d:TOWN[I.gifts%TOWN.length][2]});
@@ -1704,7 +1704,7 @@ function townSVG(k,I){const p=I.p,g=GROUNDS[p.ground]||GROUNDS.grass,lay=townLay
 /* 동물이 마을 길을 돌아다님 */
 let petWalkT=null;
 function townPetStart(k,I){clearInterval(petWalkT);const svg=$('townSvg');if(!svg)return;const p=I.p,sc=(0.62+I.st*.076)*70;
-  let gx=4,gy=4;const g=$('townPet');g.innerHTML=`<g class="tpw">${petSVG(p.a,{wear:p.wear}).replace('<svg ',`<svg x="${-sc/2}" y="${-sc*.92}" width="${sc}" height="${sc}" `)}</g>`;
+  let gx=5,gy=5;const g=$('townPet');g.innerHTML=`<g class="tpw">${petSVG(p.a,{wear:p.wear}).replace('<svg ',`<svg x="${-sc/2}" y="${-sc*.92}" width="${sc}" height="${sc}" `)}</g>`;
   const place=()=>{const[x,y]=tXY(gx,gy);g.style.transform=`translate(${x}px,${y}px)`;
     const objs=[...svg.querySelectorAll('.tobj,.tg')];const after=objs.find(o=>{const m=o.getAttribute('transform').match(/translate\(([-\d.]+),([-\d.]+)\)/);return m&&+m[2]>y});
     if(after)svg.insertBefore(g,after);else svg.appendChild(g)};
