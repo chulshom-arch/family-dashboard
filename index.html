@@ -650,8 +650,8 @@ body.focus .eggmini{cursor:default}
 .pdots.bad{animation:pshake .4s}.pdots.bad i{border-color:var(--red)}@keyframes pshake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 .pkeys{display:grid;grid-template-columns:repeat(3,calc(var(--u)*6.4));gap:calc(var(--u)*.8)}.pkeys button{height:calc(var(--u)*5.2);border:none;border-radius:calc(var(--u)*.8);background:#EEF3FA;font-family:Nunito,Jua,sans-serif;font-weight:900;font-size:calc(var(--u)*2.4)}.pkeys button.pc{font-family:Jua;font-weight:normal;font-size:calc(var(--u)*1.5);color:var(--soft)}
 
-/* ===== 휴대폰 (폭 600px 이하): 한 줄씩 아래로 스크롤 ===== */
-@media (orientation:portrait) and (max-width:600px){
+/* ===== 휴대폰 (폭 480px 이하): 한 줄씩 아래로 스크롤, 아이 카드는 좌우 ===== */
+@media (orientation:portrait) and (max-width:480px){
   :root{--u:2.55vw}
   #fam{--u:2.4vw;--U:2.55vw}
   .view,#fam{overflow-y:auto!important;display:none}
@@ -659,21 +659,18 @@ body.focus .eggmini{cursor:default}
   .view>*,#fam>*{margin-bottom:calc(var(--u)*1.6)}
   .head{grid-template-columns:1fr!important;grid-template-rows:none!important;grid-auto-rows:calc(var(--u)*8)}
   .rwrap{height:calc(var(--u)*12)}
-  .main{display:grid!important;grid-template-columns:1fr!important;grid-template-rows:none!important;grid-auto-rows:auto;padding-top:calc(var(--u)*3)}
-  .main>.kid{min-height:calc(var(--u)*62);margin-top:calc(var(--u)*2)}
-  .main>.minical{grid-column:auto;height:calc(var(--u)*46);display:flex!important;flex-direction:column}
   #fam .fam{display:flex!important;flex-direction:column;gap:calc(var(--u)*1.6)}
   #fam .fam>.col{display:flex!important;flex-direction:column;gap:calc(var(--u)*1.6)}
   #fam .box{min-height:calc(var(--u)*40);flex:none!important;overflow:visible}
   #fam .fam>.col:first-child>.box:first-child{min-height:calc(var(--u)*70)}
   .clean,.vwrap{display:flex!important;flex-direction:column}
   .clean>.box,.vwrap>.box{min-height:calc(var(--u)*60)}
+  .main{--u:1.5vw;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:calc(var(--u)*74) auto!important;padding-top:calc(var(--u)*3)!important;gap:calc(var(--u)*1.4)}
+  .main>.minical{--u:2.55vw;grid-column:1/-1;height:calc(var(--u)*46);display:flex!important;flex-direction:column}
   .sbox{font-size:15px}.sbox label{font-size:14px}
   .view,#fam{padding-bottom:calc(var(--u)*12)!important}
   .main>.minical .mg{width:100%;font-size:calc(var(--u)*1.8);gap:calc(var(--u)*.4)}
   .main>.minical .evs2{font-size:calc(var(--u)*1.6)}
-  .main{padding-top:0!important}
-  .main>.kid{margin-top:calc(var(--u)*5)}
 }
 </style>
 </head>
