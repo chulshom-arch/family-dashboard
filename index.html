@@ -528,7 +528,9 @@ body.focus .eggmini{cursor:default}
 .ktodo.dense .ksch .sr .ic{display:none!important}
 .ktodo .ksch .sr.cut{display:none}
 .ktodo .ksch .sr.more{justify-content:center;color:var(--soft);background:#FFF7DA}
-.ktodo.hidepast .ksch .sr.past{display:none}
+.ktodo.hidepast .ksch .sr.past:not(.fresh){display:none}
+.ksch .sr.fresh{box-shadow:inset 0 0 0 2px #FF8FB1;background:#FFF0F5!important;opacity:1!important;animation:freshp 1s ease 4}
+@keyframes freshp{50%{box-shadow:inset 0 0 0 4px #FF8FB1}}
 .srow select,.srow input{font:inherit;font-size:15px;padding:4px 6px;border:1px solid #D5DEE9;border-radius:6px;background:#fff;width:auto}
 .srow .se-x{flex:1;min-width:120px}
 .srow .se-mdv{width:56px}
@@ -671,6 +673,25 @@ body.focus .eggmini{cursor:default}
   .view,#fam{padding-bottom:calc(var(--u)*12)!important}
   .main>.minical .mg{width:100%;font-size:calc(var(--u)*1.8);gap:calc(var(--u)*.4)}
   .main>.minical .evs2{font-size:calc(var(--u)*1.6)}
+}
+/* ===== 세로 화면 다듬기 (2026-12-16, 듀엣) : 주소창 높이 반영, 메뉴 위치, 할 일 그림 크게, 친구 마을 넘침 방지 ===== */
+@media (orientation:portrait){
+  @supports (height:1dvh){
+    :root{--u:min(1.48vw,.82dvh)}
+    #fam{--u:calc(min(1.38vw,.82dvh)*.85);--U:min(1.38vw,.82dvh)}
+  }
+  #rotate{display:none!important}
+  .tabs{bottom:calc(var(--u)*2 + env(safe-area-inset-bottom))}
+  .tiles.xs .tile .em{font-size:calc(var(--u)*2.6)!important}
+  .tiles.xs .tile .tx{font-size:calc(var(--u)*1.3)!important;line-height:1.1!important}
+  .tiles.xs .tile .lt{font-size:calc(var(--u)*1)}
+  .alldone svg{width:calc(var(--u)*10)!important;height:calc(var(--u)*10)!important}
+  .alldone b{font-size:calc(var(--u)*2)!important}
+  .alldone small{font-size:calc(var(--u)*1.3)!important}
+  .vwrap{grid-template-rows:auto minmax(0,1fr)!important}
+  .egg{overflow:auto}
+  .egg .meter,.egg .chain,.egg .lvbox,.egg .log{max-width:calc(var(--u)*58)}
+  .village{min-height:calc(var(--u)*28)}
 }
 </style>
 </head>
@@ -851,6 +872,7 @@ body.focus .eggmini{cursor:default}
       <p class="hint" id="pNow"></p>
       <h3 style="margin-top:calc(var(--u)*1.4)">🧹 기타</h3>
       <label>🔒 설정 비밀번호 (숫자 4자리)</label><input id="sPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000">
+      <p class="hint" id="verInfo">버전 2026-12-17 · 화면이 옛날 모습이면 <button class="tadd" id="reloadBtn" type="button">🔄 새로 불러오기</button></p>
       <p class="hint" id="pinMsg">설정에 들어갈 때 물어봐요. 처음 비밀번호는 0000이에요.</p>
       <button class="sbtn dan" id="clrToday">오늘 체크 모두 풀기</button>
       <button class="sbtn dan" id="clrAll">스티커·친구 모두 지우기</button>
@@ -928,7 +950,9 @@ if(!S.kidTodoSeed){if(!S.todos.some(t=>S.kids.some(k=>k.name===t.who))){const k0
   if(k0)S.todos.push({id:'k1',who:k0.name,text:'받아쓰기 연습'},{id:'k2',who:k0.name,text:'태권도 가방'});
   if(k1)S.todos.push({id:'k3',who:k1.name,text:'블록 정리'})}
   S.kidTodoSeed=true;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-const localSave=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const localSave=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){try{document.getElementById('status').textContent='⚠️ 이 기기에 저장이 안 돼요 (저장 공간·사생활 보호 모드 확인)'}catch(x){}}};
+/* 같은 기기에서 대시보드 창이 두 개 열려 있으면, 다른 창에서 바꾼 내용을 바로 받아 옴 (옛 내용으로 덮어쓰기 방지) */
+addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue)return;try{const n=JSON.parse(e.newValue);Object.keys(S).forEach(k=>{if(!(k in n))delete S[k]});Object.assign(S,n);if(cur!=='setv'){renderAll();if(cur==='fam')renderFam()}}catch(x){}});
 const save=()=>{localSave();window.__syncSoon&&window.__syncSoon()};
 
 /* ---------- 날짜 ---------- */
@@ -1148,11 +1172,12 @@ function renderMain(){
 function fitSched(){document.querySelectorAll('#main .ktodo').forEach(b=>{const over=()=>b.scrollHeight>b.clientHeight+2;
   b.classList.remove('dense','hidepast');b.querySelectorAll('.sr.cut').forEach(r=>r.classList.remove('cut'));b.querySelector('.more')?.remove();
   if(over())b.classList.add('dense');if(over())b.classList.add('hidepast');
-  const rows=[...b.querySelectorAll('.sr:not(.past)')];let n=0;while(over()&&rows.length>1){rows.pop().classList.add('cut');n++}
-  if(n){const t=b.querySelector('.ksch');t.insertAdjacentHTML('beforeend',`<div class="sr more">+${n}개 더</div>`);while(over()){const r=[...b.querySelectorAll('.sr:not(.past):not(.cut):not(.more)')].pop();if(!r)break;r.classList.add('cut');n++;b.querySelector('.more').textContent=`+${n}개 더`}}})}
+  const rows=[...b.querySelectorAll('.sr:not(.past):not(.fresh)')];let n=0;while(over()&&rows.length>1){rows.pop().classList.add('cut');n++}
+  if(n){const t=b.querySelector('.ksch');t.insertAdjacentHTML('beforeend',`<div class="sr more">+${n}개 더</div>`);while(over()){const r=[...b.querySelectorAll('.sr:not(.past):not(.cut):not(.more):not(.fresh)')].pop();if(!r)break;r.classList.add('cut');n++;b.querySelector('.more').textContent=`+${n}개 더`}}})}
+let freshSched={};const schedSig=(k,x)=>k.id+'|'+x.t+'|'+x.x;
 function kidTodoHTML(k){
   const now=new Date(),wd=now.getDay(),m=nowMin();
-  const it=(k.sched||[]).filter(x=>occurs(x,now)).map(x=>({t:x.t,e:x.e||'📌',x:x.x,cls:/버스/.test(x.x)?'bus':'aca'}));
+  const it=(k.sched||[]).filter(x=>occurs(x,now)).map(x=>({t:x.t,e:x.e||'📌',x:x.x,cls:(/버스/.test(x.x)?'bus':'aca')+((freshSched[schedSig(k,x)]||0)>Date.now()?' fresh':'')}));
   S.events.filter(e=>e.d===ymd(now)).forEach(e=>it.push({t:e.t||'',e:'📅',x:e.x,cls:'ev'}));
   it.sort((a,b)=>(a.t||'99').localeCompare(b.t||'99'));
   const nx=it.findIndex(x=>x.t&&toMin(x.t)>=m);
@@ -1683,7 +1708,10 @@ $('saveSet').onclick=()=>{
   {let bad=null;document.querySelectorAll('.sched-ed .srow').forEach(r=>{const rep=r.querySelector('.se-r').value,t=r.querySelector('.se-t').value,x=r.querySelector('.se-x').value.trim(),nod=(rep==='weekly'||rep==='biweekly')&&!r.querySelector('.dchk input:checked');
     const blank=!t&&!x;const miss=!blank&&(!t||!x||nod);r.classList.toggle('bad',miss);if(miss&&!bad)bad=r;if(blank)r.remove()});
    if(bad){bad.scrollIntoView({block:'center',behavior:'smooth'});alert('빨간 줄의 반복 일정에 '+(!bad.querySelector('.se-t').value?'시간':!bad.querySelector('.se-x').value.trim()?'내용':'요일')+'을 넣어 주세요.');return}}
+  const oldSig=new Set(S.kids.flatMap(k=>(k.sched||[]).map(x=>schedSig(k,x)+'|'+JSON.stringify([repOf(x),repOf(x)==='monthly'?x.md:(x.d||[]).slice().sort().join(),x.e]))));
   readKids();const v=id=>$(id).value;
+  {const now=new Date();let ch=0,today=0,later=0;S.kids.forEach(k=>(k.sched||[]).forEach(x=>{if(oldSig.has(schedSig(k,x)+'|'+JSON.stringify([repOf(x),repOf(x)==='monthly'?x.md:(x.d||[]).slice().sort().join(),x.e])))return;ch++;freshSched[schedSig(k,x)]=Date.now()+10*60000;occurs(x,now)?today++:later++}));
+   setTimeout(()=>{$('status').textContent='✓ 저장했어요'+(ch?` · 바뀐 일정 ${ch}개`+(today?` (오늘 ${today}개는 분홍색으로 표시)`:'')+(later?` · ${later}개는 오늘 요일이 아니라 그날 보여요`:''):'');setTimeout(()=>{if(/^✓ 저장/.test($('status').textContent))$('status').textContent=''},12000)},50)}
   ['sMs:ms','sDepart:depart','sBed:bed','sNs:ns','sNe:ne','sReset:reset'].forEach(p=>{const[a,b]=p.split(':');if(v(a))S[b]=v(a)});
   S.c24=v('s24');S.lock=v('sLock');S.dest=v('sDest');S.limit=v('sLimit');S.voice=v('sVoice');S.focus=v('sFocus');
   S.goal=Math.max(1,+v('sGoal')||5);S.evo=Math.max(1,+v('sHatch')||10);S.level=Math.max(1,+v('sLevel')||5);
@@ -1691,6 +1719,7 @@ $('saveSet').onclick=()=>{
   S.adults=v('sAdults').split(',').map(s=>s.trim()).filter(Boolean);
   save();isNight=null;nightOff=0;$('homeLabel').textContent=S.home;show('dash');checkNight();
 };
+$('reloadBtn').onclick=()=>location.reload();
 $('clrToday').onclick=()=>{S.day.done={};S.day.todo=[];S.day.shown={};S.day.clean={};peekAll={};save();$('clrToday').textContent='풀었어요 ✓'};
 $('clrAll').addEventListener('click',e=>{const b=e.currentTarget;if(b.dataset.sure){S.stickers=[];save();b.textContent='지웠어요 ✓';delete b.dataset.sure}else{b.dataset.sure=1;b.textContent='정말 지울까요? 한 번 더 누르세요'}});
 $('pqBtn').onclick=async()=>{
@@ -1727,8 +1756,16 @@ $('homeLabel').textContent=S.home;
 sec();requestWake();
 setInterval(sec,1000);
 setInterval(()=>{if(!isNight)loadWeather()},30*60000);
+/* 가로↔세로 돌리면 새로고침 없이 바로 다시 그리기 (2026-12-16) */
+{const mq=matchMedia('(orientation:portrait)');const re=()=>{const p=$('emoPop');if(p)p.classList.remove('on');setTimeout(minuteTick,60)};
+ if(mq.addEventListener)mq.addEventListener('change',re);else if(mq.addListener)mq.addListener(re)}
+/* 태블릿을 돌리면 화면도 따라 돌기: 전체 화면·홈 화면 앱에서 방향 고정 풀기 (2026-12-16) */
+{const follow=()=>{try{const o=screen.orientation;if(o&&o.lock&&(document.fullscreenElement||standalone))o.lock('any').catch(()=>{})}catch(e){}};
+ follow();document.addEventListener('fullscreenchange',follow);document.addEventListener('pointerdown',follow,{once:true})}
 }
 </script>
-<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>{let had=!!navigator.serviceWorker.controller;
+ navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!document.querySelector("#setv.on"))location.reload();had=true});
+ navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{const up=()=>r.update().catch(()=>{});setInterval(up,3600000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")up()})}).catch(()=>{})})</script>
 </body>
 </html>

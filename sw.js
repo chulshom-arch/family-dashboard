@@ -1,11 +1,11 @@
 // 오프라인에서도 열리도록 앱 파일을 기기에 저장 (날씨는 항상 인터넷에서)
-const C='familydash-376b6977';
+const C='familydash-f7872954';
 const SHELL=['./','index.html','manifest.webmanifest','icons/icon-180.png','icons/icon-192.png','icons/icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
   if(u.origin===location.origin){ // 앱 파일: 인터넷 먼저, 안 되면 저장본
-    e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(C).then(c=>c.put(r,cp));return res}).catch(()=>caches.match(r).then(m=>m||caches.match('index.html'))));return}
+    e.respondWith(fetch(r,{cache:'no-cache'}).then(res=>{if(!res.ok)throw 0;const cp=res.clone();caches.open(C).then(c=>c.put(r,cp));return res}).catch(()=>caches.match(r).then(m=>m||caches.match('index.html'))));return}
   if(/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)){ // 글꼴: 저장본 먼저
     e.respondWith(caches.match(r).then(m=>m||fetch(r).then(res=>{const cp=res.clone();caches.open(C).then(c=>c.put(r,cp));return res})))}
 });
