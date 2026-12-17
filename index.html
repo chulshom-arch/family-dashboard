@@ -1590,7 +1590,7 @@ function renderEggMini(){
   let h=`<div class="h">🐾 동물 마을<small>${S.level||5}장마다 선물 ›</small></div>`;
   S.kids.forEach(k=>{const I=petInfo(k);
     h+=`<div class="er" data-emk="${k.id}"><span class="nm" style="background:${k.color}">${esc(k.name)}</span><div class="dn">${petSVG(I.p.a,{wear:I.p.wear})}</div>
-      <div class="bm"><span><b>${esc(I.full)}</b> · 🎁${I.toGift}장</span><div class="bar"><i style="width:${I.giftProg*100}%"></i></div></div>
+      <div class="bm"><span><b>${esc(I.full)}</b> <i class="gl">🎁${I.toGift}</i></span><div class="bar"><i style="width:${I.giftProg*100}%"></i></div></div>
       ${I.gifts?`<div class="fr">${TOWN[(I.gifts-1)%TOWN.length][0]}<b>×${I.gifts}</b></div>`:''}</div>`});
   el.innerHTML=h;
 }
