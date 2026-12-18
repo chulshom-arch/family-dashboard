@@ -721,6 +721,35 @@ body.evening .news{background:#EEF2FA}
 .stkdone{grid-column:1/-1;grid-row:1/-1}
 @media (orientation:portrait){.stkwrap{grid-template-columns:1fr!important;grid-template-rows:1fr 1fr}}
 @media (orientation:portrait) and (max-width:480px){.stkwrap{display:flex!important;flex-direction:column}.stkb{min-height:calc(var(--u)*80)}}
+.cstep{align-items:center}.cstep .btn{font-size:calc(var(--u)*1.6);padding:calc(var(--u)*.45) calc(var(--u)*1.2)}
+.cin{display:flex;align-items:center;gap:calc(var(--u)*.4);font-size:calc(var(--u)*1.8)}
+.cin input{width:calc(var(--u)*7);font:inherit;font-size:calc(var(--u)*2.2);text-align:center;border:calc(var(--u)*.2) solid #DCE5F0;border-radius:calc(var(--u)*.8);padding:calc(var(--u)*.2)}
+.cin input:disabled{opacity:.5}
+#cleanTime.hurry{color:#E5533D;animation:hurry 1s steps(2) infinite}
+@keyframes hurry{50%{transform:scale(1.08)}}
+.mpop{position:fixed;inset:0;z-index:85;background:rgba(20,30,50,.35);display:grid;place-items:center}
+.mpop[hidden]{display:none}
+.mcard{background:#fff;border-radius:calc(var(--u)*1.4);padding:calc(var(--u)*1.6);width:min(92vw,calc(var(--u)*62));max-height:86vh;overflow:auto;display:flex;flex-direction:column;gap:calc(var(--u)*1);color:#24344D}
+.mhead{display:flex;justify-content:space-between;align-items:center;font-size:calc(var(--u)*2.2)}
+.mx{border:none;background:#EEF3FA;border-radius:50%;width:calc(var(--u)*3.4);height:calc(var(--u)*3.4);font-size:calc(var(--u)*1.6)}
+.mrow{display:flex;gap:calc(var(--u)*.8);flex-wrap:wrap}.mrow .btn{font-size:calc(var(--u)*1.7)}
+#bgmToggle.on{background:var(--ink);color:#fff;box-shadow:none}
+.mlist{display:flex;flex-direction:column;gap:calc(var(--u)*.5)}
+.mit{display:flex;align-items:center;gap:calc(var(--u)*.6);background:#F4F7FC;border-radius:calc(var(--u)*.8);padding:calc(var(--u)*.4) calc(var(--u)*.8);font-size:calc(var(--u)*1.6)}
+.mit b{flex:1;font-weight:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mit button{border:none;border-radius:999px;padding:calc(var(--u)*.3) calc(var(--u)*.9);font:inherit;font-size:calc(var(--u)*1.4);background:#fff}
+.mit .pl{background:var(--yellow)}.mit.on{outline:calc(var(--u)*.2) solid var(--pink)}
+.mempty{color:#7A889C;font-size:calc(var(--u)*1.4)}
+.madd{display:flex;gap:calc(var(--u)*.5);flex-wrap:wrap}.madd input{flex:1;min-width:calc(var(--u)*14);font:inherit;font-size:calc(var(--u)*1.5);border:calc(var(--u)*.15) solid #DCE5F0;border-radius:calc(var(--u)*.7);padding:calc(var(--u)*.4) calc(var(--u)*.7)}
+.madd .btn{font-size:calc(var(--u)*1.5)}
+.mhelp{color:#7A889C;font-size:calc(var(--u)*1.2)}
+.ytmini{position:fixed;left:calc(var(--u)*1);bottom:calc(var(--u)*1);z-index:80;width:calc(var(--u)*30);background:#24344D;border-radius:calc(var(--u)*1);overflow:hidden;box-shadow:0 calc(var(--u)*.5) calc(var(--u)*1.5) rgba(0,0,0,.3)}
+.ytmini[hidden]{display:none}.ytmini.big{width:calc(var(--u)*60)}
+.ytbar{display:flex;align-items:center;gap:calc(var(--u)*.4);padding:calc(var(--u)*.3) calc(var(--u)*.6);color:#fff;font-size:calc(var(--u)*1.3)}
+.ytbar span{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ytbar button{border:none;background:rgba(255,255,255,.15);color:#fff;border-radius:calc(var(--u)*.5);width:calc(var(--u)*2.8);height:calc(var(--u)*2.4);font-size:calc(var(--u)*1.3)}
+.ytbox{aspect-ratio:16/9}.ytbox iframe{width:100%;height:100%;border:0;display:block}
+#bgmBtn.on{box-shadow:0 0 0 calc(var(--u)*.3) var(--pink)}
 /* ===== 🐾 동물 마을 (2026-12-17) ===== */
 .ppick{display:flex;gap:calc(var(--u)*.4);justify-content:center;flex:none}
 .ppick button{border:calc(var(--u)*.2) solid transparent;background:#F4F7FB;border-radius:50%;width:calc(var(--u)*4.2);height:calc(var(--u)*4.2);padding:calc(var(--u)*.2)}
@@ -895,6 +924,14 @@ body.evening .village{filter:none}
   </div>
 </section>
 
+<div id="musicPop" class="mpop" hidden><div class="mcard">
+  <div class="mhead"><b>🎵 음악</b><button class="mx" id="musicClose">✕</button></div>
+  <div class="mrow"><button class="btn" id="ytmOpen">▶ YouTube Music 앱 열기</button><button class="btn gray" id="bgmToggle">🎹 8비트 동요</button></div>
+  <div class="mlist" id="mList"></div>
+  <div class="madd"><input id="mName" placeholder="이름 (예: 아침 동요)"><input id="mUrl" placeholder="유튜브·유튜브 뮤직 링크 붙여넣기"><button class="btn green" id="mAdd">＋ 추가</button></div>
+  <small class="mhelp">유튜브 뮤직에서 재생목록이나 노래 → 공유 → 링크 복사 → 여기 붙여넣기. ▶ 누르면 대시보드 안에서 재생돼요.</small>
+</div></div>
+<div id="ytMini" class="ytmini" hidden><div class="ytbar"><span id="ytTitle">🎵</span><button id="ytSize" title="크기">⤢</button><button id="ytStop" title="끄기">✕</button></div><div class="ytbox" id="ytBox"></div></div>
 <!-- 정리 시간 -->
 <section class="view" id="clean">
   <div class="clean">
@@ -902,7 +939,7 @@ body.evening .village{filter:none}
       <h3 style="align-self:stretch">🧹 반짝반짝 정리 시간<small id="cleanRule"></small></h3>
       <div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" stroke="#EEF3FA" stroke-width="10" fill="none"/><circle id="ringArc" cx="50" cy="50" r="44" stroke="#7ED9A0" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg><div class="tt num" id="cleanTime">05:00</div></div>
       <div class="cleantip" id="cleanTip"></div>
-      <div class="brow" id="cleanDur"></div>
+      <div class="brow" id="cleanDur"></div><div class="brow cstep" id="cleanStep"><button class="btn gray" data-cs="-5">−5</button><button class="btn gray" data-cs="-1">−1</button><label class="cin"><input id="cleanMin" type="number" min="1" max="120" inputmode="numeric">분</label><button class="btn gray" data-cs="1">+1</button><button class="btn gray" data-cs="5">+5</button></div>
       <div class="brow"><button class="btn" id="cleanStart">▶ 시작하기</button><button class="btn green" id="cleanDone">⭐ 정리 끝! 스티커 받기</button><button class="btn pink" id="cleanReset">처음부터</button></div>
     </div>
     <div class="box" style="align-items:center;justify-content:center;text-align:center;gap:calc(var(--u)*1)">
@@ -992,7 +1029,7 @@ body.evening .village{filter:none}
       <p class="hint" id="pNow"></p>
       <h3 style="margin-top:calc(var(--u)*1.4)">🧹 기타</h3>
       <label>🔒 설정 비밀번호 (숫자 4자리)</label><input id="sPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000">
-      <p class="hint" id="verInfo">버전 2026-12-17m · 화면이 옛날 모습이면 <button class="tadd" id="reloadBtn" type="button">🔄 새로 불러오기</button></p>
+      <p class="hint" id="verInfo">버전 2026-12-18a · 화면이 옛날 모습이면 <button class="tadd" id="reloadBtn" type="button">🔄 새로 불러오기</button></p>
       <p class="hint" id="pinMsg">설정에 들어갈 때 물어봐요. 처음 비밀번호는 0000이에요.</p>
       <button class="sbtn dan" id="clrToday">오늘 체크 모두 풀기</button>
       <button class="sbtn dan" id="clrAll">스티커·친구 모두 지우기</button>
@@ -1175,7 +1212,33 @@ function toggleBgm(){
   try{const a=ac();let i=0;$('bgmBtn').classList.add('on');
     bgm=setInterval(()=>{const t=a.currentTime,o=a.createOscillator(),g=a.createGain();o.type='square';o.frequency.value=MELODY[i++%MELODY.length];
       g.gain.setValueAtTime(.035,t);g.gain.exponentialRampToValueAtTime(.0001,t+.26);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.28)},300)}catch(e){}}
-$('bgmBtn').addEventListener('click',toggleBgm);
+const isAndroid=/Android/i.test(navigator.userAgent);
+function ytParse(u){try{const x=new URL(u.trim());let v=x.searchParams.get('v'),l=x.searchParams.get('list');if(/youtu\.be$/.test(x.hostname))v=x.pathname.slice(1);
+  if(!v&&x.pathname.startsWith('/shorts/'))v=x.pathname.split('/')[2];if(!v&&x.pathname.startsWith('/embed/'))v=x.pathname.split('/')[2];
+  if(!v&&!l)return null;return{v,l}}catch(e){return null}}
+function ytEmbed(q){const o='autoplay=1&playsinline=1&rel=0';return q.v?`https://www.youtube.com/embed/${encodeURIComponent(q.v)}?${o}${q.l?'&list='+encodeURIComponent(q.l):''}`:`https://www.youtube.com/embed/videoseries?list=${encodeURIComponent(q.l)}&${o}`}
+function openYTM(url){const u=url||'https://music.youtube.com/';
+  if(isAndroid&&/music\.youtube\.com/.test(u)){location.href='intent://'+u.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.google.android.apps.youtube.music;S.browser_fallback_url='+encodeURIComponent(u)+';end';return}
+  window.open(u,'_blank','noopener')}
+let ytNow=null;
+function ytPlay(m){const q=ytParse(m.url);if(!q){alert('유튜브 링크를 알아볼 수 없어요');return}
+  if(bgm)toggleBgm();ytNow=m.id;$('ytBox').innerHTML=`<iframe src="${ytEmbed(q)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  $('ytTitle').textContent='🎵 '+m.name;$('ytMini').hidden=false;$('bgmBtn').classList.add('on');renderMusic()}
+function ytStop(){ytNow=null;$('ytBox').innerHTML='';$('ytMini').hidden=true;if(!bgm)$('bgmBtn').classList.remove('on');renderMusic()}
+function renderMusic(){S.music=S.music||[];$('bgmToggle').classList.toggle('on',!!bgm);$('bgmToggle').textContent=bgm?'🎹 8비트 동요 끄기':'🎹 8비트 동요';
+  $('mList').innerHTML=S.music.length?S.music.map(m=>`<div class="mit ${m.id===ytNow?'on':''}"><b>${esc(m.name)}</b><button class="pl" data-mp="${m.id}">${m.id===ytNow?'■ 멈춤':'▶ 여기서 듣기'}</button><button data-mo="${m.id}">↗ 앱</button><button data-md="${m.id}">🗑</button></div>`).join(''):'<div class="mempty">저장한 음악이 없어요. 아래에 링크를 붙여 넣어 추가하세요.</div>'}
+$('bgmBtn').addEventListener('click',()=>{renderMusic();$('musicPop').hidden=false});
+$('musicClose').onclick=()=>{$('musicPop').hidden=true};
+$('musicPop').addEventListener('click',e=>{if(e.target.id==='musicPop'){$('musicPop').hidden=true;return}
+  const p=e.target.closest('[data-mp]'),o=e.target.closest('[data-mo]'),d=e.target.closest('[data-md]');const find=id=>S.music.find(m=>m.id===id);
+  if(p){const m=find(p.dataset.mp);if(m.id===ytNow)ytStop();else{ytPlay(m);$('musicPop').hidden=true}return}
+  if(o){openYTM(find(o.dataset.mo).url);return}
+  if(d){const m=find(d.dataset.md);if(confirm(`'${m.name}'을(를) 지울까요?`)){if(m.id===ytNow)ytStop();S.music=S.music.filter(x=>x!==m);save();renderMusic()}}});
+$('ytmOpen').onclick=()=>openYTM();
+$('bgmToggle').onclick=()=>{if(!bgm&&ytNow)ytStop();toggleBgm();$('bgmBtn').classList.toggle('on',!!bgm||!!ytNow);renderMusic()};
+$('mAdd').onclick=()=>{const url=$('mUrl').value.trim(),q=ytParse(url);if(!q){alert('유튜브나 유튜브 뮤직 링크를 붙여 넣어 주세요');return}
+  S.music=S.music||[];S.music.push({id:uid(),name:$('mName').value.trim()||(q.l?'재생목록':'노래')+' '+(S.music.length+1),url});$('mName').value='';$('mUrl').value='';save();renderMusic()};
+$('ytStop').onclick=ytStop;$('ytSize').onclick=()=>$('ytMini').classList.toggle('big');
 
 /* ---------- 머리줄 ---------- */
 function fmt(min){min=((min%1440)+1440)%1440;const h=Math.floor(min/60),m=min%60;return S.c24==='24'?`${h}:${pad(m)}`:`${(h%12)||12}:${pad(m)}`}
@@ -1501,7 +1564,8 @@ function renderClean(){
   $('cleanTime').textContent=pad(Math.floor(sec/60))+':'+pad(sec%60);
   $('ringArc').setAttribute('stroke-dashoffset',String(276.5*(1-left/total)));
   $('ringArc').setAttribute('stroke',left<60000&&S.cleanEnd?'#F38BAA':'#7ED9A0');
-  $('cleanDur').innerHTML=[5,10,15].map(m=>`<button class="btn gray ${m===S.cleanDur?'sel':''}" data-cd="${m}">${m}분</button>`).join('');
+  $('cleanDur').innerHTML=[3,5,10,15,20,30].map(m=>`<button class="btn gray ${m===S.cleanDur?'sel':''}" data-cd="${m}">${m}분</button>`).join('');{const ci=$('cleanMin');if(document.activeElement!==ci)ci.value=S.cleanDur;ci.disabled=!!S.cleanEnd;$('cleanStep').classList.toggle('dim',!!S.cleanEnd)}
+  $('cleanTime').classList.toggle('hurry',!!S.cleanEnd&&left<=10000);
   $('cleanStart').textContent=S.cleanEnd?'⏳ 정리 중…':'▶ 시작하기';
   $('cleanRule').textContent=S.limit==='on'?'하루 1장 스티커':'끝낼 때마다 스티커';
   $('cleanKids').innerHTML=S.kids.map(k=>kidSVG(k,S.cleanEnd?'walk':'happy')).join('');
@@ -1509,7 +1573,26 @@ function renderClean(){
   if(!$('cleanTip').textContent)$('cleanTip').textContent=TIPS[0];
 }
 $('cleanDur').addEventListener('click',e=>{const b=e.target.closest('[data-cd]');if(b&&!S.cleanEnd){S.cleanDur=+b.dataset.cd;save();renderClean()}});
-$('cleanStart').onclick=()=>{if(S.cleanEnd)return;S.cleanEnd=Date.now()+S.cleanDur*60000;save();$('cleanMsg').textContent='시작! 누가 먼저 끝낼까?';speak('정리 시작! 같이 해 보자!');renderClean()};
+const setCleanDur=m=>{S.cleanDur=Math.max(1,Math.min(120,Math.round(+m||S.cleanDur||5)));save();renderClean()};
+$('cleanStep').addEventListener('click',e=>{const b=e.target.closest('[data-cs]');if(b&&!S.cleanEnd)setCleanDur(S.cleanDur+ +b.dataset.cs)});
+$('cleanMin').addEventListener('change',e=>{if(!S.cleanEnd)setCleanDur(e.target.value)});
+$('cleanMin').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
+function tone(f,t0,d,v=.18,type='square'){try{const a=ac(),t=a.currentTime+t0,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.01);g.gain.setValueAtTime(v,t+d-.03);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
+const beep3=()=>[0,.18,.36].forEach(t=>tone(1568,t,.11));
+function alarmSound(){for(let r=0;r<3;r++)for(let k=0;k<6;k++)tone(k%2?1175:1568,r*1.1+k*.15,.13,.22)}
+let cleanPrev=null;
+function cleanWatch(){if(!S.cleanEnd){cleanPrev=null;return}
+  const left=Math.ceil((S.cleanEnd-Date.now())/1000),prev=cleanPrev==null?left+1:cleanPrev;cleanPrev=left;
+  if(left>0){
+    if(prev>60&&left<=60&&S.cleanDur>1){beep3();setTimeout(()=>speak('1분 남았어요! 조금만 더 힘내요!'),700)}
+    else if(prev>30&&left<=30){beep3()}
+    else if(left<=10&&left<prev){tone(left<=3?1760:1318,0,.12,.2);if(left<=3)tone(1760,.18,.12,.2)}
+    return}
+  S.cleanEnd=0;cleanPrev=null;save();alarmSound();
+  if(cur!=='clean')show('clean');
+  $('cleanMsg').textContent='⏰ 시간 끝! 다 했으면 "정리 끝"을 눌러요';
+  setTimeout(()=>speak('삐삐삐! 정리 시간이 끝났어요! 다 정리했으면 정리 끝 버튼을 눌러요!'),3400);renderClean()}
+$('cleanStart').onclick=()=>{if(S.cleanEnd)return;try{ac().resume()}catch(e){}cleanPrev=null;S.cleanEnd=Date.now()+S.cleanDur*60000;save();$('cleanMsg').textContent='시작! 누가 먼저 끝낼까?';speak('정리 시작! 같이 해 보자!');renderClean()};
 $('cleanReset').onclick=()=>{S.cleanEnd=0;save();$('cleanMsg').textContent='같이 정리하면 금방 끝나요!';renderClean()};
 $('cleanDone').onclick=()=>{
   ensureDay();
@@ -2134,7 +2217,8 @@ function minuteTick(){checkNight();renderAll();if(cur==='village')renderVillage(
 function sec(){
   tickClock();const m=nowMin();if(m!==lastMin){lastMin=m;minuteTick()}
   if(cur==='clean'){renderClean();const s=Math.floor(Date.now()/12000);if(s!==lastSec){lastSec=s;$('cleanTip').textContent=TIPS[tipI++%TIPS.length]}
-    if(S.cleanEnd&&S.cleanEnd<=Date.now()){S.cleanEnd=0;save();$('cleanMsg').textContent='⏰ 시간 끝! 다 했으면 "정리 끝"을 눌러요';speak('시간 끝! 다 했으면 정리 끝을 눌러요')}}
+}
+  cleanWatch();
 }
 $('homeLabel').textContent=S.home;
 sec();requestWake();
