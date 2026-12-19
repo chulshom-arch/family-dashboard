@@ -750,6 +750,7 @@ body.evening .news{background:#EEF2FA}
 .ytbar button{border:none;background:rgba(255,255,255,.15);color:#fff;border-radius:calc(var(--u)*.5);width:calc(var(--u)*2.8);height:calc(var(--u)*2.4);font-size:calc(var(--u)*1.3)}
 .ytbox{aspect-ratio:16/9}.ytbox iframe{width:100%;height:100%;border:0;display:block}
 #bgmBtn.on{box-shadow:0 0 0 calc(var(--u)*.3) var(--pink)}
+@media (orientation:portrait){.evrow{flex-wrap:wrap!important;row-gap:calc(var(--u)*.6)}.evrow #evText{order:-1;flex:1 1 100%!important;width:100%;min-width:0}.evrow #evAdd{margin-left:auto}}
 /* ===== 🐾 동물 마을 (2026-12-17) ===== */
 .ppick{display:flex;gap:calc(var(--u)*.4);justify-content:center;flex:none}
 .ppick button{border:calc(var(--u)*.2) solid transparent;background:#F4F7FB;border-radius:50%;width:calc(var(--u)*4.2);height:calc(var(--u)*4.2);padding:calc(var(--u)*.2)}
@@ -893,7 +894,7 @@ body.evening .village{filter:none}
       <div class="box" style="flex:1">
         <h3 id="selTitle">일정</h3>
         <div class="evl scroll" id="selList" style="flex:1"></div>
-        <div class="add"><select id="evWho"></select><input id="evTime" type="time" style="flex:none;width:6.8em"><input id="evText" placeholder="이 날 일정 추가"><label class="yr" title="생일·기념일처럼 매년 같은 날"><input type="checkbox" id="evYearly">매년</label><button class="btn" id="evAdd">추가</button></div>
+        <div class="add evrow"><select id="evWho"></select><input id="evTime" type="time" style="flex:none;width:6.8em"><input id="evText" placeholder="이 날 일정 추가"><label class="yr" title="생일·기념일처럼 매년 같은 날"><input type="checkbox" id="evYearly">매년</label><button class="btn" id="evAdd">추가</button></div>
       </div>
     </div>
     <div class="col">
@@ -1029,7 +1030,7 @@ body.evening .village{filter:none}
       <p class="hint" id="pNow"></p>
       <h3 style="margin-top:calc(var(--u)*1.4)">🧹 기타</h3>
       <label>🔒 설정 비밀번호 (숫자 4자리)</label><input id="sPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000">
-      <p class="hint" id="verInfo">버전 2026-12-18a · 화면이 옛날 모습이면 <button class="tadd" id="reloadBtn" type="button">🔄 새로 불러오기</button></p>
+      <p class="hint" id="verInfo">버전 2026-12-19a · 화면이 옛날 모습이면 <button class="tadd" id="reloadBtn" type="button">🔄 새로 불러오기</button></p>
       <p class="hint" id="pinMsg">설정에 들어갈 때 물어봐요. 처음 비밀번호는 0000이에요.</p>
       <button class="sbtn dan" id="clrToday">오늘 체크 모두 풀기</button>
       <button class="sbtn dan" id="clrAll">스티커·친구 모두 지우기</button>
